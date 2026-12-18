@@ -16,6 +16,15 @@ button.primary {transition:none}
 #configuration {margin-top:8px}
 #phase {text-align:right}
 #hint {min-height:2.8em;overflow-wrap:anywhere}
+#departure {margin-top:6px;width:100%;color:var(--aqua);border-color:#4d9e99}
+#liveStep {
+  position:absolute;top:68px;left:50%;transform:translateX(-50%);width:max-content;
+  max-width:calc(100% - 32px);padding:6px 11px;border-radius:6px;
+  color:#f1fbff;background:#0b202ff2;border:1px solid #4b7180;
+  font-size:.9rem;line-height:1.4;text-align:center;pointer-events:none
+}
+#viewport:has(:is(#notice,#impact,#followWait,#exitReview):not([hidden]),:popover-open) #liveStep {display:none}
+@media (max-width:600px) {#liveStep {top:60px;font-size:.84rem}}
 #cancel {border-color:#be878c;color:#ffc7cc}
 #legend {flex-wrap:wrap;row-gap:5px;right:12px}
 #legend .control:before,#legend .check:before {border:0;width:7px;height:7px;background:#ffcb6e;border-radius:50%}

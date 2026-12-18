@@ -2,6 +2,7 @@ import './hybrid.css'
 import { makeRig, makeSurveyReference } from '../../config/hybrid'
 import { RESERVED_ROVER_IDS, stationById, type Profile } from '../shared/hybrid'
 import type { RoverId, RoverRecord } from '../shared/rover'
+import { PlaybackGroups } from './playback-groups'
 import { refusal, roverAction } from './rover-playback'
 import { browserPlan, demoPlayback, reproductionCommand } from './hybrid-layout'
 import { checkRunMode } from '../shared/scan-mode'
@@ -74,15 +75,18 @@ let id=''
 let result:(Omit<Closed,'files'> & {labels:ReturnType<typeof resultLabels>})|undefined
 let downloads:Closed['files']|undefined
 let p=new SurveyPlayback(installed,stack)
-// Overlap emits the ground group before the corresponding roof sweeps.
-// Keep their producer order for point provenance. Release entire temporal
-// groups at the barriers so neither vehicle nor a roof head is missing.
-const pendingCaptures:Extract<ScanMessage['event'],{type:'capture'}>[]=[]
-const pendingMotion:RoverRecord[]=[]
+const pending=new PlaybackGroups()
+let liveStep:'setup'|'discovery'|'ground'|'closed'='closed'
+let departureS:number|undefined
+let liveReadout=''
 function releaseGroup() {
-  for (const {capture,samples} of pendingCaptures) p.add(capture,samples)
-  for (const record of pendingMotion) p.addRover(record)
-  pendingCaptures.length=pendingMotion.length=0
+  for (const {capture,samples} of pending.captures) p.add(capture,samples)
+  for (const record of pending.motion) {
+    p.addRover(record)
+    if (record.kind==='drive' && !refusal(record) && (record.driveEndS??record.endS)>record.startS)
+      departureS??=record.startS
+  }
+  pending.clear()
   if (auto && p.captures.length) {
     current=p.surveyS
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play(true)
@@ -198,6 +202,13 @@ button('play').onclick=()=>{
 button('end').onclick=()=>{
   jump(p.duration)
   if (busy) play(true)
+}
+button('departure').onclick=()=>{
+  if (departureS===undefined) return
+  jump(departureS)
+  chooseView('follow')
+  play(true)
+  window.scrollTo(0,0)
 }
 seek.oninput=()=>jump(p.sliderTime(seek.valueAsNumber))
 button('exitReview').onclick=restore
@@ -446,6 +457,8 @@ function refresh() {
   const f=log?.flight4
   const partial=result?.labels.partial
   button('modeSwitch').hidden=busy || !!result
+  button('departure').hidden=departureS===undefined || !viewer
+  write('departure',liveStep==='closed' ? 'Replay from rover departure' : 'Watch rover departure')
   write('duration',overlap ? f?seconds(f.firstUseS):'—' : duration(p.duration))
   write('survey',duration(p.surveyS))
   write('setupTime',overlap ? f?seconds(f.commissioningS):'—' : duration(p.commissioningS))
@@ -535,6 +548,18 @@ function updateSurvey(frame?:SurveyFrame) {
 }
 
 function updateCommand() {
+  const progress=liveReadout ? ' · '+liveReadout : ''
+  const message=!busy || !overlap || !viewer || liveStep==='closed' ? '' :
+    liveStep==='setup' ? 'Calibrating the empty hangar · Model appears after setup'+progress :
+    current<p.entryS ? 'Model ready · Select Fit object to see it' :
+    liveStep==='discovery' ? 'Locating the object · Rovers wait for four overhead scans'+progress :
+    departureS===undefined ? 'Planning the route · Rovers at rest'+progress :
+    current<departureS ? 'Discovery · Select Watch rover departure to skip ahead' :
+    !playing ? 'Rover playback paused · Overhead detail pending' :
+    current>=p.duration ? 'Waiting for the next capture · Overhead detail pending'+progress :
+    'Live rover playback · Overhead detail joins when ready'
+  write('liveStep',message)
+  el('liveStep').hidden=!message
   const activeHeads=p.activeHeads(current)
   const c=activeHeads[0]
   const visible=p.visibleContacts(current)
@@ -656,7 +681,10 @@ function reset(starting=false) {
   el('configuration').hidden=true
   write('configuration','')
   el('setup').hidden=el('empty').hidden=false
-  pendingCaptures.length=pendingMotion.length=0
+  pending.clear()
+  departureS=undefined
+  liveStep='closed'
+  liveReadout=''
   el('reproduce').hidden=true
   write('reproduce','')
   p=new SurveyPlayback(installed,stack)
@@ -710,24 +738,41 @@ function handle(event:ScanMessage['event']) {
     case 'ready':
       source=!!event.objectTriangles?.length
       viewer?.setObject(event.objectTriangles)
+      liveReadout=''
+      if (overlap && source && Number.isFinite(p.entryS)) {
+        liveStep='discovery'
+        // Advance only automatic playback. The full empty room is still
+        // available on the timeline, and a paused inspection stays put.
+        p.duration=Math.max(p.duration,p.entryS)
+        if (playing && !review && !frozen && current<p.entryS) current=p.entryS
+      }
       refresh()
       break
     case 'progress':
+      if (overlap && event.total>0) {
+        const reading='S'+event.sensorId+' sweep '+Math.floor(100*event.shots/event.total)+'%'
+        if (liveReadout!==reading) { liveReadout=reading; dirty=true }
+      }
       state(stageNames[event.stage],'S'+event.sensorId+' · '+n(event.shots)+' of '+n(event.total)+' readout shots')
       break
     case 'rover': {
       const r=event.record
-      if (overlap) pendingMotion.push(r)
+      if (overlap) {
+        if (source) liveStep='ground'
+        if (pending.rover(r)) releaseGroup()
+      }
       else p.addRover(r)
       if (r.kind!=='wait') state('Ground survey','S'+r.id+' · '+(refusal(r)??roverAction(r)))
       if (!overlap) refresh()
       break
     }
     case 'capture':
-      pendingCaptures.push(event)
-      if (!overlap || (event.capture.stage==='discovery' && pendingCaptures.length===4)) releaseGroup()
+      liveReadout=''
+      pending.captures.push(event)
+      if (!overlap || (event.capture.stage==='discovery' && pending.captures.length===4)) releaseGroup()
       break
     case 'processing':
+      liveStep='closed'
       if (overlap) releaseGroup()
       state('Processing','Closing the measured cloud and sealing the evidence.'); break
     case 'verifying':
@@ -742,7 +787,7 @@ function handle(event:ScanMessage['event']) {
       checkRunMode(event.result.log,stack,mode)
       if (event.result.log.profile!==select('profile').value || event.result.log.seed!==Number(select('seed').value))
         return fail('Worker returned a different timing profile or seed.')
-      if (pendingCaptures.length || pendingMotion.length || p.accepted!==event.result.log.pointCount)
+      if (pending.captures.length || pending.motion.length || p.accepted!==event.result.log.pointCount)
         return fail('Incomplete playback ledger.')
       const {files,...closed}=event.result
       result={...closed,labels:resultLabels(closed.log)}
@@ -775,6 +820,7 @@ async function open(file:File|null) {
   const runId=id=crypto.randomUUID()
   const profile=select('profile').value as Profile, seed=Number(select('seed').value)
   busy=auto=true
+  if (overlap && file) liveStep='setup'
   document.body.classList.add('busy')
   button('choose').disabled=button('empty').disabled=true
   button('cancel').hidden=false

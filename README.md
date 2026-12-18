@@ -6,7 +6,7 @@ Four overhead scanners survey the room and locate the object. Two rovers park at
 
 ## Start here
 
-- **Scan a new object.** Use a regular desktop Chrome window with WebGL 2 and several GB of free site storage. Private or guest windows can limit temporary storage. Select **Open STL** and choose a file already positioned in metres with Z up. The browser processes the file on the device. The scanner runs autonomously through acquisition, registration and export. At the default 2×, the 787 example takes about 20 minutes to play from the empty-room setup, including about 16 minutes for the occupied scan, once the data is ready. Choose **Fast-forward to latest capture** to catch up with processing. Save the **PLY** once verification finishes.
+- **Scan a new object.** Use a regular desktop Chrome window with WebGL 2 and several GB of free site storage. Private or guest windows can limit temporary storage. Select **Open STL** and choose a file already positioned in metres with Z up. The browser processes the file on the device. The scanner runs autonomously through acquisition, registration and export. The hangar starts empty. Autoplay advances to the object when the room is ready. At 2× the occupied 787 sequence lasts about 16 minutes once loaded. Processing time depends on the device. Choose **Watch rover departure** to follow the first drive. Save all four files once verification finishes.
 - **Watch a recorded example.** No input is required. The replay opens at 16× and shows both rovers. Select **Follow S6**, **Follow S7** or **Top** to see their routes. Choose **As delivered** to see points arrive with their files. **Final sample** keeps the aircraft visible throughout.
 - **Run from source.** Follow [Prepare the map](#prepare-the-map) and [Use the browser](#use-the-browser) below, or run the [command line](EVALUATION.md#run-the-cli).
 
@@ -62,11 +62,13 @@ npm run demo
 Leave the terminal open. In Chrome use the complete local address under **Open the demo in Chrome**. The bare address and the full query `?stack=roof4-rovers2&mode=overlap&speed=2` select the same setup. Partial queries can change the defaults.
 
 1. Check **B+C · 4 overhead + 2 mobile · Overlap**, **Newer**, seed **257103** and **2×**. Select **Open STL**. Survey and empty setup run automatically. **Run empty room** is a separate control. If you copy its command, change the output to a fresh path such as `../cli-empty-257103/scan.ply` to keep the object scan separate.
-2. In **Views**, choose **Follow execution** for the active task, or select **S6** or **S7** and choose **Follow**. Follow can wait for the survey to finish. To walk through the scene choose **Walkaround**, drag to look and move with WASD or the arrows. Press Esc to exit. Use **Fast-forward to latest capture** to catch up. After verification, try **Replay TS60** or **Stations → Inspect return**.
+2. In the default view, the hangar starts empty. Playback advances to the model once setup finishes. If you paused or use reduced motion, press **Play** or **Fast-forward to latest capture**. During discovery, both rovers wait for four overhead scans. **Watch rover departure** appears after the first drive. Choose **S6** or **S7** and use that button to follow from the first move. **Follow execution** follows the active task. On smaller screens, camera controls are in **Views**.
 3. Open **Run log** and check [each rover’s stops and returns](EVALUATION.md#check-each-rover). A detected object with a rover refusal shows **Partial scan**. The warning gives the first refusal per affected rover, its time, reason and retained count. The log keeps all refusals. The planner can choose up to two outings per rover, with a maximum of 20 mobile captures across the fleet. A planned station can yield no points.
 4. Treat any contact as **Unsafe**. Select the event to inspect the parts and location, then choose **Exit contact view**. Preserve the evidence even when the survey fails.
 
-**Layers** and playback speed change the display only. **View points** hides the input mesh and shows up to 160,000 samples. Export the PLY for every retained point.
+Live playback pauses when it catches up to the calculation. The rovers park for precision sweeps. Overhead detail is computed after the route so the moving vehicles can block rays, then displayed at its original time. Use **Replay from rover departure** to see both together. Keep the tab open until you save all four files. **Watch the 787 replay** opens a separate recording.
+
+**Layers** and playback speed change the display only. In **Walkaround**, drag to look, move with WASD or the arrows and press Esc to exit. After verification, try **Replay TS60** or **Stations → Inspect return**. **View points** hides the input mesh and shows up to 160,000 samples. Export the PLY for every retained point.
 
 ## Save one run
 

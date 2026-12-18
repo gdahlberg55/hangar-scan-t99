@@ -3857,10 +3857,14 @@
     },
     "policyDonor": null,
     "baseEngineeringEngine": "dea184d972aaefa5f24d59ae53a2f56c4f346f89",
-    "binding": "engineRevision, engineTree, sourceSha256, packageCommit and binding flags describe the original engine snapshot. This public release has its own commit. The release adds reviewer links to index.html and a replay build to package.json. See releaseBill for the exact accompanying documents and review/README.md for separate run evidence.",
+    "binding": "engineRevision, engineTree, sourceSha256, packageCommit and binding flags describe the original engine snapshot. This public release adds reviewer links, a replay build and a viewer that shows completed rover steps before the overhead detail arrives. releaseFileSha256 identifies the presentation files. The scan engine and recorded measurements are unchanged. See releaseBill for the accompanying documents and review/README.md for the run evidence.",
     "releaseFileSha256": {
-      "index.html": "f36dbe293f82e1d8835a756028f157ef095890c7012828ed2907141017e6f2ca",
-      "package.json": "1c4d9b5284eec526f625313b3e22db7b594d6f839d8d3a17e48e620da60b32dd"
+      "index.html": "aaedbea1ab23a1fcfe3d21cb97d3fa90c625ddb7367fb5de3da502a9a1350aed",
+      "package.json": "1c4d9b5284eec526f625313b3e22db7b594d6f839d8d3a17e48e620da60b32dd",
+      "src/ui/hybrid.ts": "8f1c081216789a4d44b4d891138fe6ba3b231e1d36f0935b8c3a1b4986cc4a8e",
+      "src/ui/hybrid.css": "08614334b1d82a2534904d22751e7b62c77433b81e2bc5a86d777152a700aec3",
+      "src/ui/playback-groups.ts": "85383595f344e8bafb321fd5224b1fcbf4469b7c9595d66441be2c986807d073",
+      "README.md": "1ef51b0ede9ed9ecd35052f9e5fb44b8a3c5f617f94b59a04e927240f6142cf0"
     }
   },
   "limits": {
