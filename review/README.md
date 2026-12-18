@@ -6,7 +6,7 @@ The replay uses logged vehicle poses, scanner timing and a display sample from t
 
 ## Read the display
 
-1. **Final sample** shows 497,868 measured points throughout playback. This makes it easier to see the fuselage while the rovers approach. **As delivered** shows the points in transfer completion order.
+1. Playback starts with zero aircraft points. **First points** jumps to S6’s first file at about 03:07 on the occupied clock. As 24 files arrive, the counter totals their retained points and the view draws a smaller sample. **Final sample** jumps to the end, with 497,868 of 72,190,828 points shown. **Restart** returns to zero. Seeking backwards hides points that had yet to arrive.
 2. **Follow S6** and **Follow S7** use the recorded vehicle motion. **Second pass** jumps to the approach for the second group of stops. The trajectories are approximate mirror images. Each vehicle returns to its own dock.
 3. The clock shows simulated time. 16× changes the playback speed only. The points represent retained returns. Lines marking a route do not represent measurements. For live scanning and sensor visualization, use the [full simulator](https://hangar-survey-lab-gd.gdahlberg55.chatgpt.site/).
 

@@ -31,6 +31,8 @@
     #scrub { width:100%; accent-color:#88e8d0; margin:0; cursor:pointer }
     #readout { font-weight:600; color:#c3e6f3 }
     #state { font-weight:600 }
+    #delivered { color:#afeedc; font-variant-numeric:tabular-nums }
+    #readout,#delivered { white-space:nowrap }
     #error { position:absolute; z-index:5; top:32%; left:5%; padding:20px; max-width:90%; background:#113344; white-space:pre-wrap }
     #error:empty { display:none }
     .caption { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; width:100% }
@@ -63,7 +65,9 @@
     <nav aria-label="Playback">
       <button id="pause">Pause</button>
       <button id="replay">Restart</button>
+      <button id="first">First points</button>
       <button id="second">Second pass</button>
+      <button id="final">Final sample</button>
       <select id="speed" aria-label="Playback speed">
         <option value="1">1×</option><option value="2">2×</option>
         <option value="4">4×</option><option value="8">8×</option>
@@ -72,9 +76,9 @@
       <span id="readout">Loading…</span>
     </nav>
     <span id="state">Opening the recorded track</span>
-    <label>Points <select id="cloud"><option value="final">Final sample</option><option value="delivered">As delivered</option></select></label>
+    <span id="delivered">0 points delivered</span>
     <div class="caption">
-      <small id="description">Showing the final sample throughout the replay. This view uses recorded measurements.</small>
+      <small id="description">Recorded measurements appear as each scan file arrives.</small>
       <small><a href="./Hangar-Scan-BOM.pdf" target="_blank" rel="noopener">Equipment and design (PDF)</a> · <a href="https://github.com/gdahlberg55/hangar-scan-t99" target="_blank" rel="noopener">Source</a></small>
     </div>
   </footer>

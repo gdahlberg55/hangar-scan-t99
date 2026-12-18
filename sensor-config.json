@@ -3857,14 +3857,17 @@
     },
     "policyDonor": null,
     "baseEngineeringEngine": "dea184d972aaefa5f24d59ae53a2f56c4f346f89",
-    "binding": "engineRevision, engineTree, sourceSha256, packageCommit and binding flags describe the original engine snapshot. This public release adds reviewer links, a replay build and a viewer that shows completed rover steps before the overhead detail arrives. releaseFileSha256 identifies the presentation files. The scan engine and recorded measurements are unchanged. See releaseBill for the accompanying documents and review/README.md for the run evidence.",
+    "binding": "engineRevision, engineTree, sourceSha256, packageCommit and binding flags describe the original engine snapshot. This public release adds reviewer links, a replay timed to actual file deliveries and a live viewer that shows completed rover steps before the overhead detail arrives. releaseFileSha256 identifies the presentation files. The scan engine and recorded measurements are unchanged. See releaseBill for the accompanying documents and review/README.md for the run evidence.",
     "releaseFileSha256": {
       "index.html": "aaedbea1ab23a1fcfe3d21cb97d3fa90c625ddb7367fb5de3da502a9a1350aed",
       "package.json": "1c4d9b5284eec526f625313b3e22db7b594d6f839d8d3a17e48e620da60b32dd",
       "src/ui/hybrid.ts": "8f1c081216789a4d44b4d891138fe6ba3b231e1d36f0935b8c3a1b4986cc4a8e",
       "src/ui/hybrid.css": "08614334b1d82a2534904d22751e7b62c77433b81e2bc5a86d777152a700aec3",
       "src/ui/playback-groups.ts": "85383595f344e8bafb321fd5224b1fcbf4469b7c9595d66441be2c986807d073",
-      "README.md": "1ef51b0ede9ed9ecd35052f9e5fb44b8a3c5f617f94b59a04e927240f6142cf0"
+      "README.md": "78694548839d3864ce00c6d517a0bafdd506a80ca366eae393e11d8084a5afc7",
+      "replay.html": "55ea2710d9247e7e9ebfd3bd7c40f55dcf952dc0186b25ffff35344042b08602",
+      "review/replay.js": "a74379ce1cce805036e3ff4edb9305cabc3bb449cea9173d307b33527b88343d",
+      "review/README.md": "9fceb0884dc0284d31ed7ba596348258e13e2dc9b13de5f0da7b8b1ce24a22a3"
     }
   },
   "limits": {

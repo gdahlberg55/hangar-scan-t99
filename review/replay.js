@@ -35,8 +35,12 @@ async function main() {
   for (const r of log.rovers) play.addRover(r)
   play.close(log)
   const stops = log.captures.filter(c=>[6,7].includes(c.request.sensorId)).sort((a,b)=>a.acquisitionStartS-b.acquisitionStartS)
+  const files = log.captures.filter(c=>c.accepted>0).sort((a,b)=>a.transferEndS-b.transferEndS)
+  const ends = log.previewEnds
   if (stops.length!==20 || play.accepted!==log.pointCount || log.seed!==257103 ||
-      log.previewEnds.at(-1).count*3!==data.length || log.pointCount!==72190828) {
+      files.length!==ends.length || !ends.length || ends[0].time<=start ||
+      ends.some((block,i)=>block.time!==files[i].transferEndS || block.count<=(ends[i-1]?.count??0)) ||
+      ends.at(-1).time>start+duration || ends.at(-1).count*3!==data.length || log.pointCount!==72190828) {
     throw Error('The recording and point sample do not match.')
   }
   const view = new Viewer(el('scene'),map,rig,id=>view.focus(id),new Set(checks.map(c=>c.id)),stack)
@@ -52,18 +56,24 @@ async function main() {
     else view.navigate(key==='s6'?6:key==='s7'?7:'execution')
     dirty = true
   }
-  function cloud() {
-    const final = el('cloud').value==='final'
-    view.preview({data, ends:final ? [{time:0,count:data.length/3}] : log.previewEnds})
-    el('description').textContent = final
-      ? 'Final cloud shown throughout · 497,868 of 72,190,828 measured points · Setup 257103'
-      : 'Measured points appear after file transfer. The first transfer takes time. · Setup 257103'
-    dirty = true
+  // The display and counter use the same transfer clock, including after
+  // a restart or backward seek. The full sample is only a jump in time.
+  view.preview({data, ends})
+  const format = new Intl.NumberFormat('en-US')
+  const firstS = ends[0].time-start
+  let lastBlock = -1
+  function updateDeliveries(time) {
+    let count=0, block=0
+    while (block<ends.length && ends[block].time<=time) count+=files[block++].accepted
+    if (block===lastBlock) return
+    lastBlock=block
+    el('delivered').textContent = format.format(count)+' points delivered'
+    el('description').textContent = block===0
+      ? 'Waiting for the first scan file at '+clock(firstS)+' · First points skips ahead'
+      : format.format(ends[block-1].count)+' points shown · '+block+' of '+ends.length+' files with retained points · Setup 257103'
   }
   for (const key of keys) el(key).onclick = ()=>cameraView(key)
-  el('cloud').onchange = cloud
   cameraView(camera)
-  cloud()
   function seek(n) {
     t = n >= duration - 1e-8 ? duration : Math.max(0,n)
     last = undefined
@@ -77,7 +87,9 @@ async function main() {
     last=undefined
   }
   el('replay').onclick = ()=>{seek(0);playing=true}
+  el('first').onclick = ()=>{seek(firstS);playing=true}
   el('second').onclick = ()=>{seek(stops[10].acquisitionStartS-start-74);playing=true}
+  el('final').onclick = ()=>{seek(duration);playing=false}
   document.addEventListener('visibilitychange',()=>{last=undefined})
   function frame(now) {
     const dt = last===undefined ? 0 : (now-last)/1000
@@ -86,6 +98,7 @@ async function main() {
     if (t>=duration) { if(playing) dirty=true; playing=false }
     const time = t+start
     view.draw(play,time,dirty||playing,playing)
+    updateDeliveries(time)
     dirty=false
     el('scrub').value=t
     el('pause').textContent=t>=duration?'Replay':playing?'Pause':'Play'
