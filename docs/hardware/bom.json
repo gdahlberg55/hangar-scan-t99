@@ -1,0 +1,255 @@
+{
+  "asOf": "2026-12-16",
+  "currency": "USD",
+  "totalUsd": 978484,
+  "lines": [
+    {
+      "id": 1,
+      "item": "RIEGL VZ-600i scanner package",
+      "qty": 8,
+      "unitUsd": 112147,
+      "totalUsd": 897176,
+      "basis": "Benchmark",
+      "refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S14"
+      ],
+      "notes": "Each unit covers search and precision. Eight viewpoints add high and low sightlines without travel or repeated setup.",
+      "derivation": "USGS purchase 140G0324P0294 obligated $112,146.75 to RIEGL USA in August 2024 for a VZ-600i laser scanner. Use one whole award per site rounded to $112,147. Quantity and accessory split are unverified. The UK RAIB award of £77,279 excluding VAT is a separate comparison only."
+    },
+    {
+      "id": 2,
+      "item": "RIEGL AC supply HW-VZXX-04-000-00",
+      "qty": 8,
+      "unitUsd": 550,
+      "totalUsd": 4400,
+      "basis": "Estimate",
+      "refs": [
+        "S1"
+      ],
+      "notes": "Direct mains avoids battery swaps on elevated stations.",
+      "derivation": "Allow $450 per supply plus $100 for local line cord and retention. Confirm regional cable kit."
+    },
+    {
+      "id": 3,
+      "item": "RIEGL M12–RJ45 HW-GP-03-056-00",
+      "qty": 8,
+      "unitUsd": 225,
+      "totalUsd": 1800,
+      "basis": "Estimate",
+      "refs": [
+        "S1"
+      ],
+      "notes": "Factory 3 m data tail avoids a custom scanner pinout.",
+      "derivation": "Allow $200 per tail and $25 strain relief. Confirm negotiated link rate."
+    },
+    {
+      "id": 4,
+      "item": "Braced steel survey shelf and adapter",
+      "qty": 8,
+      "unitUsd": 2200,
+      "totalUsd": 17600,
+      "basis": "Estimate",
+      "refs": [
+        "S1",
+        "S4"
+      ],
+      "notes": "One metre of stand-off gives head clearance. Bracing limits motion between surveys.",
+      "derivation": "Custom. Allow $850 fabrication, $450 locking quick-mount interface and retention, $300 anchors and backing, $600 fitting per station. Hilti is a support reference only. Verify structure, vibration and access on site."
+    },
+    {
+      "id": 5,
+      "item": "Local power and Leviton Cat 6A drop",
+      "qty": 8,
+      "unitUsd": 1450,
+      "totalUsd": 11600,
+      "basis": "Estimate",
+      "refs": [
+        "S5",
+        "S1"
+      ],
+      "notes": "Dedicated copper and power drops keep the floor clear.",
+      "derivation": "Per station allow $750 branch extension and outlet, $500 cable and terminations, $200 tray, protection and test. Assumes existing distribution capacity."
+    },
+    {
+      "id": 6,
+      "item": "Ubiquiti USW-Pro-8-PoE",
+      "qty": 2,
+      "unitUsd": 384,
+      "totalUsd": 768,
+      "basis": "Listed",
+      "refs": [
+        "S6"
+      ],
+      "notes": "Two distribution points keep copper within reach and provide optical uplinks. Scanner power is separate.",
+      "derivation": "US store shows $349 base and $384 including surcharge. Budget the latter. Disable PoE on scanner ports."
+    },
+    {
+      "id": 7,
+      "item": "Ubiquiti UACC-OM-MM-10G-D",
+      "qty": 2,
+      "unitUsd": 20,
+      "totalUsd": 40,
+      "basis": "Listed",
+      "refs": [
+        "S7"
+      ],
+      "notes": "One optic per end links opposite walls over fiber.",
+      "derivation": "US store single module price."
+    },
+    {
+      "id": 8,
+      "item": "Corning OM4 002T58-35390-OR link",
+      "qty": 1,
+      "unitUsd": 2400,
+      "totalUsd": 2400,
+      "basis": "Estimate",
+      "refs": [
+        "S8"
+      ],
+      "notes": "A perimeter trunk avoids a floor crossing and long copper runs.",
+      "derivation": "Allow 180 m at $5/m plus $1,500 for pathway share, LC duplex termination, patching and test."
+    },
+    {
+      "id": 9,
+      "item": "APC NetShelter wall enclosure kit",
+      "qty": 2,
+      "unitUsd": 1100,
+      "totalUsd": 2200,
+      "basis": "Estimate",
+      "refs": [
+        "S9"
+      ],
+      "notes": "Protects the switches and keeps utilities outside the scan volume.",
+      "derivation": "Allow $650 for a small cabinet and shelf, $450 for power, grounding, mounting and patch leads per cabinet."
+    },
+    {
+      "id": 10,
+      "item": "Dell Pro Max Tower T2 control station",
+      "qty": 1,
+      "unitUsd": 4500,
+      "totalUsd": 4500,
+      "basis": "Estimate",
+      "refs": [
+        "S10"
+      ],
+      "notes": "Local control, buffering and merge avoid cloud transfer.",
+      "derivation": "Family listed from $1,476. Allow $3,024 beyond that for a 64 GB RAM, 2 TB SSD workstation configuration, network interface, display and peripherals."
+    },
+    {
+      "id": 11,
+      "item": "Commissioning survey with Leica Nova TS60",
+      "qty": 1,
+      "unitUsd": 18000,
+      "totalUsd": 18000,
+      "basis": "Estimate",
+      "refs": [
+        "S11",
+        "S1"
+      ],
+      "notes": "Independent survey controls pose drift. Temporary targets leave no permanent blind spots.",
+      "derivation": "Five crew days at $3,000 plus $3,000 for instrument rental, survey fixtures, check points and adjustment. Reuse included 50 mm targets on temporary supports."
+    },
+    {
+      "id": 12,
+      "item": "Temporary access and rigging",
+      "qty": 1,
+      "unitUsd": 12000,
+      "totalUsd": 12000,
+      "basis": "Estimate",
+      "refs": [
+        "S12"
+      ],
+      "notes": "Provides access for the 18.5 m mounts and survey control. Removed before operation.",
+      "derivation": "Allow $5,000 for a Genie Z-80/60-class lift rental and transport plus $7,000 for access crew, temporary control stands, suspension and stabilization. Site approval required."
+    },
+    {
+      "id": 13,
+      "item": "Scanner integration allowance",
+      "qty": 1,
+      "unitUsd": 6000,
+      "totalUsd": 6000,
+      "basis": "Estimate",
+      "refs": [
+        "S13",
+        "S1"
+      ],
+      "notes": "Remote commands support adaptive capture. Confirm licensed dependencies before deployment.",
+      "derivation": "Allow 40 h at $150 for integration and interface checks. No fee assumed for the published ROS wrapper. Confirm vendor libraries and entitlements separately."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "RIEGL VZ-600i, specifications and accessories under Download Area",
+      "url": "https://www.riegl.com/en-usa/products/detail/riegl-vz-600i"
+    },
+    {
+      "id": "S2",
+      "title": "USAspending, USGS 140G0324P0294, total_obligation",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_140G0324P0294_1434_-NONE-_-NONE-/"
+    },
+    {
+      "id": "S3",
+      "title": "UK Find a Tender, RAIB3007, award 021571-2026",
+      "url": "https://www.find-tender.service.gov.uk/Notice/021571-2026/PDF"
+    },
+    {
+      "id": "S4",
+      "title": "Hilti, modular support reference only",
+      "url": "https://www.hilti.com/c/CLS_MODULAR_SUPPORT_SYSTEM/CLS_BRACKETS_MSS"
+    },
+    {
+      "id": "S5",
+      "title": "Leviton, 11X-IUTAP Cat 6A plenum",
+      "url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_11X-IUTAP_Cat_6A_UTP_CMP_Cable.pdf"
+    },
+    {
+      "id": "S6",
+      "title": "Ubiquiti, Pro 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-8-poe"
+    },
+    {
+      "id": "S7",
+      "title": "Ubiquiti, 10G multimode module",
+      "url": "https://store.ui.com/us/en/category/accessory-tech-cabling/collections/accessories-pro-multi-mode-optical-fiber/products/10-gbps-multi-mode-optical-module"
+    },
+    {
+      "id": "S8",
+      "title": "Corning, OM4 duplex cable",
+      "url": "https://ecatalog.corning.com/optical-communications/US/en/Fiber-Optic-Cables/Indoor/Indoor-Plenum-Cables/Zipcord-Tight-Buffered-Cable%2C-Plenum/p/002T58-35390-OR"
+    },
+    {
+      "id": "S9",
+      "title": "Schneider Electric, APC NetShelter wall enclosures",
+      "url": "https://www.se.com/us/en/product-range/65999-netshelter-wallmount-enclosures/"
+    },
+    {
+      "id": "S10",
+      "title": "Dell, Pro Max Tower T2 family",
+      "url": "https://www.dell.com/en-us/shop/workstations/scr/desktop/appref%3Dprecision-product-line"
+    },
+    {
+      "id": "S11",
+      "title": "Leica, Nova TS60",
+      "url": "https://leica-geosystems.com/en-us/products/total-stations/robotic-total-stations/leica-nova-ts60"
+    },
+    {
+      "id": "S12",
+      "title": "Genie, Z-80/60 lift class",
+      "url": "https://www.genielift.com/docs/default-source/product-specifications/articulated-boom-lift/en-au/z-8060-product-specifications-2019.pdf"
+    },
+    {
+      "id": "S13",
+      "title": "RIEGL, ROS 2 interface and dependencies",
+      "url": "https://github.com/riegllms/ros-riegl-vz"
+    },
+    {
+      "id": "S14",
+      "title": "RIEGL VZ-600i datasheet, 3 November 2026, pp. 6–8",
+      "url": "https://www.riegl.com/fileadmin/media/Products/01_Terrestrial_Scanning/RIEGL_VZ-600i/RIEGL_VZ-600i_Datasheet_2026-11-03.pdf"
+    }
+  ]
+}

@@ -1,0 +1,3885 @@
+{
+  "format": "gray-matter.sensor-configuration.v8.0",
+  "status": "Simulation configuration for engine commit dea184d972aaefa5f24d59ae53a2f56c4f346f89. The settings describe acquisition and processing. Individual results require a separate run receipt. Use releaseBill for procurement estimates.",
+  "revision": "dea184d972aaefa5f24d59ae53a2f56c4f346f89",
+  "case": "Four inverted roof S70s and two upright mobile S70s with paired reciprocal readout",
+  "releaseBill": {
+    "scope": "Use the paired bill for this release. inventory.sourceBill is a historical engine estimate. It is superseded and must not be added to this bill.",
+    "url": "https://hangar-survey-lab-gd.gdahlberg55.chatgpt.site/Hangar-Scan-BOM.pdf",
+    "documents": {
+      "pdf": {
+        "path": "docs/hardware/paired/Hangar-Scan-BOM.pdf",
+        "sha256": "1256cf388485eff883307ae5a69c52afdfb776ea31b02ebb60297ff4e639fa21"
+      },
+      "items": {
+        "path": "docs/hardware/paired/bom.json",
+        "sha256": "fa93391fbe3cee6ec29ca8ffc8a6d432c220d1951d5146a42d7b7342a89434bd"
+      },
+      "notes": {
+        "path": "docs/hardware/paired/bom.md",
+        "sha256": "615f345258454b18cb713710e765c77cc03aea7a2f36bdf98825c770fb6cba4c"
+      }
+    },
+    "rows": 113,
+    "countedDevices": 15,
+    "coreUSD": [
+      "238579.79",
+      "321670.83"
+    ],
+    "includingConditionalItemsUSD": [
+      "238579.79",
+      "344961.85"
+    ],
+    "installedPriceUSD": null,
+    "reconciliation": "Five loose S70s start at $16,114 each. One kit supplies the sixth head and one power supply. Five supplies are separate purchases. Use two mobile relays, two FORT handhelds and two separate receivers. Installation labor, calibration services and software rights remain unquoted."
+  },
+  "scope": {
+    "entry": "runHybridChunks",
+    "stack": "roof4-rovers2",
+    "profile": "newer",
+    "optics": 4,
+    "overlap": true,
+    "report": "log.flight4",
+    "installationSeeds": [
+      257103,
+      257104
+    ],
+    "plannerSeed": 174,
+    "tileRays": 65536,
+    "pointLimit": 100663296,
+    "notes": "Plain --input and --output select roof4-rovers2 with overlap, profile newer and seed 257103. With explicit --hybrid and no overrides the defaults are stack C, serial, newer and seed 257103. To select the same paired acquisition explicitly, use --hybrid --stack roof4-rovers2 --mode overlap. The browser opens this paired configuration at 2× playback when the query is empty. Four inverted roof S70s and two upright mobile S70s use measured discovery, surveyed controls and estimated poses. The planner uses no object-specific waypoint table. Both seed examples are templates.",
+    "code": [
+      "src/shared/scan-mode.ts:5-26",
+      "src/planner/rover-route.ts:9-16",
+      "src/planner/rover-route.ts:307-330",
+      "src/core/hybrid-session.ts:28-35",
+      "src/core/hybrid-session.ts:120-135",
+      "src/core/hybrid-session.ts:154-170",
+      "src/core/hybrid-session.ts:228-234",
+      "src/core/hybrid-session.ts:376-400",
+      "src/core/overlap-report.ts:153-165",
+      "src/core/overlap-report.ts:186-198",
+      "src/shared/rover.ts:10-50",
+      "src/planner/rover.ts:71-124",
+      "src/planner/rover.ts:352-369",
+      "src/core/hybrid-audit.ts:29-99",
+      "src/core/overlap-policy.test.ts:9-49"
+    ],
+    "mode": "overlap",
+    "historicalContext": {
+      "internalWarmComparisonS": 616,
+      "meaning": "The 616 s value is a historical warm-cycle comparison. It imposes no runtime stop or official scoring limit.",
+      "routeRanking": {
+        "priorHeadroomS": 93,
+        "nominalLegOverheadS": 1.8,
+        "derivedReturnTargetS": 82.86666666666666,
+        "meaning": "The split planner uses 93 s minus a nominal extra straight leg as a soft penalty threshold for longer returns. Its view-ranking estimate uses 75 s net time. The actual ledger separately bills setup, travel, settling and full transfers."
+      }
+    },
+    "route": {
+      "fallbackCapPerRover": 2,
+      "outboundViewsPerSortieMax": 4,
+      "returnViewsPerSortieMax": 1,
+      "primarySortiesMax": 2,
+      "primaryStopsPerRoverMax": 10,
+      "primaryStopsFleetMax": 20,
+      "optionalPairExposures": [
+        0
+      ],
+      "parkedFleetMax": 20,
+      "legLimitsOutbound": [
+        15,
+        24
+      ],
+      "meaning": "Up to four outbound and one conditional return view on the first split. Both must complete and return before reflected peer pose history can guide the reciprocal sortie. The measured axis must admit both original docks. When discovery does not qualify a split the per-rover limit can fall back to two views. Exposure limits are conditional maxima.",
+      "pairedReadout": true,
+      "underbody": false,
+      "additionalTrips": false,
+      "countRule": "Count each exposed parked capture once, including rejected fits and any exposure followed by refusal. A refused command with no capture is recorded separately. The planner also counts scan commands. A refusal with no shutter earns no view."
+    },
+    "pairedReadout": true,
+    "selectedFleet": "reciprocal",
+    "underbodyRelease": false,
+    "logLayout": "P4 / roof4-rovers2 / discovery 1/16",
+    "backgroundDiscovery": {
+      "quality": 4,
+      "divisor": 16,
+      "heads": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fullGrid": true,
+      "stages": [
+        "background",
+        "discovery"
+      ],
+      "sequences": [
+        0,
+        0
+      ],
+      "phase": [
+        "commissioning",
+        "occupied"
+      ]
+    }
+  },
+  "reproduction": {
+    "uri": "?stack=roof4-rovers2&mode=overlap&speed=2",
+    "browser": "An empty query or recognized tracking tags alone select the paired overlap demonstration at 2× playback. The complete query makes that selection explicit. Playback speed leaves simulated time unchanged.",
+    "preparedMap": {
+      "source": "Official Environment STL in metres, Z up",
+      "path": "public/maps/Hangar_model.stl",
+      "browserPath": "maps/Hangar_model.stl",
+      "sha256": "cb89b50e0e96f290c0e971c1e5ae00c18b4b4fd3ed5c4d58014fffac062ab006",
+      "triangles": 34156,
+      "prepareTemplate": "npm run prepare:map -- \"../inputs/Hangar_model.stl\"",
+      "constraint": "Use the original Environment input and check the prepared map digest. The examples use the default path relative to the project root."
+    },
+    "nodeEngine": ">=22.12",
+    "examples": [
+      {
+        "seed": 257103,
+        "input": "../inputs/object.stl",
+        "output": "../cli-257103/scan.ply",
+        "log": "../cli-257103/scan.ply.json",
+        "archive": "../cli-257103/scan.ply.hsc",
+        "receipt": "../receipt-257103/cli.receipt.json",
+        "command": "npm run scan -- --hybrid --stack roof4-rovers2 --mode overlap --profile newer --seed 257103 --input \"../inputs/object.stl\" --output \"../cli-257103/scan.ply\"",
+        "verifyTemplate": "node --import tsx src/cli.ts --hybrid --verify $digest --output \"../cli-257103/scan.ply\" --log \"../cli-257103/scan.ply.json\" --archive \"../cli-257103/scan.ply.hsc\""
+      },
+      {
+        "seed": 257104,
+        "input": "../inputs/object.stl",
+        "output": "../cli-257104/scan.ply",
+        "log": "../cli-257104/scan.ply.json",
+        "archive": "../cli-257104/scan.ply.hsc",
+        "receipt": "../receipt-257104/cli.receipt.json",
+        "command": "npm run scan -- --hybrid --stack roof4-rovers2 --mode overlap --profile newer --seed 257104 --input \"../inputs/object.stl\" --output \"../cli-257104/scan.ply\"",
+        "verifyTemplate": "node --import tsx src/cli.ts --hybrid --verify $digest --output \"../cli-257104/scan.ply\" --log \"../cli-257104/scan.ply.json\" --archive \"../cli-257104/scan.ply.hsc\""
+      }
+    ],
+    "usage": "For the default paired scan, supply --input and --output. To choose a seed or another hybrid setting, use --hybrid. Both examples specify --stack roof4-rovers2 --mode overlap to preserve the paired configuration. Run from the project root with separate, existing sibling directories and fresh filenames for each seed. Save the acquisition command’s final JSON receipt from stdout separately from banners and progress. Set $digest from its archiveSha256 before replay. For --hybrid --verify, reuse the matching output, log and archive paths and omit acquisition options. Preserve the replay receipt separately. For an empty control use the explicit paired example with --empty in place of --input and its filename, and use a separate output destination.",
+    "comparison": "Same prepared building, unknown object, profile, overlap mode and parked hardware for both seeds. Compare both outcomes, including refusals and collisions. Actual views and stop count are measured-run outputs. The examples are templates.",
+    "code": [
+      "package.json:5-17",
+      "scripts/prepare-map.mjs:5-15",
+      "index.html:155-155",
+      "src/ui/route.ts:1-18",
+      "src/ui/hybrid-layout.ts:4-40",
+      "src/ui/hybrid.ts:26-34",
+      "src/ui/hybrid.ts:64-67",
+      "src/ui/hybrid.ts:675-686",
+      "src/ui/hybrid.ts:778-805",
+      "src/ui/scan.worker.ts:41-80",
+      "src/cli-options.ts:5-10",
+      "src/cli-options.ts:32-41",
+      "src/cli.ts:5-5",
+      "src/cli.ts:34-73",
+      "src/cli.ts:79-103",
+      "src/cli.ts:107-111",
+      "src/shared/hybrid.ts:7-13",
+      "src/core/hybrid-session.ts:28-35",
+      "src/shared/scan-mode.ts:5-26",
+      "src/core/hybrid-files.ts:454-486",
+      "src/core/hybrid-files.ts:500-538"
+    ],
+    "emptyQuery": {
+      "stack": "roof4-rovers2",
+      "mode": "overlap",
+      "playbackFactor": 2,
+      "changesPhysicalTime": false
+    },
+    "plainCliDefaults": {
+      "stack": "roof4-rovers2",
+      "mode": "overlap",
+      "profile": "newer",
+      "seed": 257103
+    },
+    "explicitHybridDefaults": {
+      "stack": "C",
+      "mode": "serial",
+      "profile": "newer",
+      "seed": 257103
+    },
+    "cliDefaultsContext": "plainCliDefaults applies to --input and --output without --hybrid or --legacy. explicitHybridDefaults applies to acquisition with --hybrid when --stack, --mode, --profile and --seed are omitted. A supplied option replaces its own default. With --hybrid --stack roof4-rovers2, omitting --mode still selects serial. Overlap requires roof4-rovers2. Replay with --verify uses the recorded settings."
+  },
+  "interpretation": {
+    "units": "SI except explicit degrees, arcseconds, mm, nm, ppm, Wh, W and decimal MB/Mbit. Times in simulation seconds. Positions are optical origins unless specified.",
+    "frame": "World XYZ in metres, Z up. Rover chassis frame X forward, Y left, Z up. Positive yaw about +Z. Quaternions XYZW.",
+    "labels": "Published values apply under the stated product conditions. Model settings and derived quantities describe the simulation. Source keys identify vendor or manual references. Code paths and line ranges refer to the engine commit. These settings do not establish hardware performance or site commissioning."
+  },
+  "inventory": {
+    "rule4Limit": 20,
+    "count": 15,
+    "convention": "Include both odometry bases and the single temporary survey instrument. Integrated parts counted with the product. Passive targets excluded.",
+    "products": [
+      {
+        "model": "FARO Focus S70",
+        "qty": 6,
+        "role": "Final cloud and measured registration. Four fixed heads and one permanently assigned to each of the two mobile bases.",
+        "assetIds": [
+          "scanner-0",
+          "scanner-1",
+          "scanner-2",
+          "scanner-3",
+          "scanner-6",
+          "scanner-7"
+        ],
+        "refs": [
+          "s70",
+          "timing",
+          "faroIndex"
+        ],
+        "billKey": "scanner",
+        "settings": "focus",
+        "datasheetRef": "s70",
+        "existingRow": {
+          "id": "scanner",
+          "fixedAndShared": 4,
+          "onBothRovers": 2,
+          "reference": "S009"
+        },
+        "manufacturer": "https://knowledge.faro.com/Hardware/Focus/Focus/Technical_Specification_Sheet_for_the_Focus_Laser_Scanner#FocusM_and_FocusS"
+      },
+      {
+        "model": "Leica Nova TS60 I",
+        "qty": 1,
+        "role": "One temporary survey instrument in the empty-building model.",
+        "assetIds": [
+          "survey-0"
+        ],
+        "refs": [
+          "leica",
+          "prism"
+        ],
+        "billKey": "survey",
+        "settings": "survey",
+        "datasheetRef": "leica",
+        "existingRow": {
+          "id": "survey",
+          "fixedAndShared": 1,
+          "onBothRovers": 0,
+          "reference": "S013"
+        },
+        "manufacturer": "https://leica-geosystems.com/-/media/files/leicageosystems/products/datasheets/leica_nova_ts60_ds.pdf?hash=266F462EC744F05D093601AF900133D5&sc_lang=en-us#page=2"
+      },
+      {
+        "model": "AgileX Ranger Mini 3.0",
+        "qty": 2,
+        "role": "Two mobile chassis with estimated odometry.",
+        "assetIds": [
+          "ranger-base-0",
+          "ranger-base-1"
+        ],
+        "refs": [
+          "ranger",
+          "rangerSpecs",
+          "rangerUrdf"
+        ],
+        "billKey": "ranger",
+        "settings": "vehicle",
+        "datasheetRef": "rangerSpecs",
+        "existingRow": {
+          "id": "ranger",
+          "fixedAndShared": 0,
+          "onBothRovers": 2,
+          "reference": "S030"
+        },
+        "manufacturer": "https://global.agilex.ai/products/ranger-mini-3-omnidirectional-field-robotics"
+      },
+      {
+        "model": "Livox MID-360",
+        "qty": 2,
+        "role": "Navigation only, one per base.",
+        "assetIds": [
+          "ranger-mid-0",
+          "ranger-mid-1"
+        ],
+        "refs": [
+          "mid",
+          "midManual",
+          "midDrawing"
+        ],
+        "billKey": "mid",
+        "settings": "mid",
+        "datasheetRef": "mid",
+        "existingRow": {
+          "id": "mid",
+          "fixedAndShared": 0,
+          "onBothRovers": 2,
+          "reference": "S042"
+        },
+        "manufacturer": "https://terra-1-g.djicdn.com/851d20f7b9f64838a34cd02351370894/Livox/Livox_Mid-360_User_Manual_EN.pdf#page=10"
+      },
+      {
+        "model": "SICK microScan3 Core I/O 1075843",
+        "qty": 4,
+        "role": "Front and rear protective field flags on each base.",
+        "assetIds": [
+          "ranger-sick-0",
+          "ranger-sick-1",
+          "ranger-sick-2",
+          "ranger-sick-3"
+        ],
+        "refs": [
+          "sick"
+        ],
+        "billKey": "sick",
+        "settings": "protection",
+        "datasheetRef": "sick",
+        "variant": "MICS3-AAAZ55AZ1P01",
+        "existingRow": {
+          "id": "sick",
+          "fixedAndShared": 0,
+          "onBothRovers": 4,
+          "reference": "S047"
+        },
+        "manufacturer": "https://www.sick.com/media/pdf/6/46/946/dataSheet_MICS3-AAAZ55AZ1P01_1075843_en.pdf#page=2"
+      }
+    ],
+    "code": [
+      "config/hybrid.ts:16-52",
+      "config/hybrid.ts:109-139",
+      "config/hybrid.ts:196-223",
+      "config/ranger.ts:65-89",
+      "src/shared/hybrid.ts:17-19",
+      "src/ui/rover-display.ts:14-35",
+      "src/core/paired-bill.test.ts:4-11"
+    ],
+    "byPlacement": {
+      "roof": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mobile": [
+        {
+          "id": 6,
+          "head": "scanner-6",
+          "base": "ranger-base-0",
+          "navigation": "ranger-mid-0",
+          "protectiveChannels": [
+            "front",
+            "rear"
+          ],
+          "auxiliary": "ranger-aux-0",
+          "protectiveAssetByChannel": {
+            "front": "ranger-sick-0",
+            "rear": "ranger-sick-1"
+          }
+        },
+        {
+          "id": 7,
+          "head": "scanner-7",
+          "base": "ranger-base-1",
+          "navigation": "ranger-mid-1",
+          "protectiveChannels": [
+            "front",
+            "rear"
+          ],
+          "auxiliary": "ranger-aux-1",
+          "protectiveAssetByChannel": {
+            "front": "ranger-sick-2",
+            "rear": "ranger-sick-3"
+          }
+        }
+      ],
+      "mapping": "The installed count uses the existing bill. Ordered base and MID assignments follow bill order. Each safety log carries the base ID and front or rear channel. The bill does not establish serial-number-to-channel identity. Passive geometry and external supplies are outside the counted 15."
+    },
+    "channelConvention": "On rover 6 the front and rear protective assets use suffixes 0 and 1. On rover 7 they use 2 and 3. The viewer indexes the ordered bill by unit and side. Logs name the base and side. Hardware serial numbers remain unassigned.",
+    "existingEquipment": "The five counted equipment rows contain 15 products. They comprise six S70s, one survey instrument, two navigation sensors, four protective scanners and two mobile bases. Integrated odometry counts with the chassis. Only the six S70s contribute cloud points.",
+    "devices": [
+      {
+        "assetId": "scanner-0",
+        "placement": "roof 0",
+        "mount": "poses.roof[0]",
+        "settings": "focus",
+        "existingRow": "scanner",
+        "manufacturer": "https://knowledge.faro.com/Hardware/Focus/Focus/Technical_Specification_Sheet_for_the_Focus_Laser_Scanner#FocusM_and_FocusS",
+        "specification": "https://media.faro.com/-/media/Project/FARO/FARO/FARO/Resources/2021/01/15/22/34/Tech-Sheet-FARO-Focus-Laser-Scanners-ENG.pdf?rev=cb02264ffcbd4123b82a5c42f29b14be#page=2",
+        "sensing": {
+          "azimuthDeg": 360,
+          "mirrorDeg": 300,
+          "elevationDeg": [
+            -90,
+            60
+          ],
+          "rangeM": [
+            0.6,
+            70
+          ],
+          "darkLimitMAt2pct": 50,
+          "modes": [
+            {
+              "divisor": 16,
+              "quality": 4,
+              "pitchDeg": 0.140625,
+              "rows": 1067,
+              "cols": 2560,
+              "netS": 40
+            },
+            {
+              "divisor": 2,
+              "quality": 1,
+              "pitchDeg": 0.017578125,
+              "rows": 8533,
+              "cols": 20480,
+              "netS": 229
+            }
+          ],
+          "noise": {
+            "type": "Seeded Gaussian",
+            "seatTranslationSigmaM": 0.002,
+            "seatRotationSigmaDeg": 0.02,
+            "nominalConfigPositionSigmaM": 0.0015,
+            "nominalConfigRotationSigmaDeg": 0.002,
+            "seatRule": "Configured nonzero uncertainty enables the separate physical jitter. One seeded draw per head persists across phases or stops. The nominal fields are planner priors.",
+            "perHeadRangeBiasSigmaM": 0.001,
+            "perRayRangeSigmaM": 0.0015,
+            "perAxisAngleSigmaArcsec": 19,
+            "beamExitSigmaM": 0.0007495331880577403,
+            "beamSlopeSigmaRad": 0.00010606601717798211,
+            "interpretation": "Independent transverse exit and slope draws. The model uses published accuracy values as sigma proxies, including a persistent bias. Fast scatter is assumed even at 4x. No added aggregate 3D accuracy term, independent 4x improvement or material-dependent scatter."
+          },
+          "role": "precision export, with measured registration"
+        }
+      },
+      {
+        "assetId": "scanner-1",
+        "placement": "roof 1",
+        "mount": "poses.roof[1]",
+        "settings": "focus",
+        "existingRow": "scanner",
+        "manufacturer": "https://knowledge.faro.com/Hardware/Focus/Focus/Technical_Specification_Sheet_for_the_Focus_Laser_Scanner#FocusM_and_FocusS",
+        "specification": "https://media.faro.com/-/media/Project/FARO/FARO/FARO/Resources/2021/01/15/22/34/Tech-Sheet-FARO-Focus-Laser-Scanners-ENG.pdf?rev=cb02264ffcbd4123b82a5c42f29b14be#page=2",
+        "sensing": {
+          "azimuthDeg": 360,
+          "mirrorDeg": 300,
+          "elevationDeg": [
+            -90,
+            60
+          ],
+          "rangeM": [
+            0.6,
+            70
+          ],
+          "darkLimitMAt2pct": 50,
+          "modes": [
+            {
+              "divisor": 16,
+              "quality": 4,
+              "pitchDeg": 0.140625,
+              "rows": 1067,
+              "cols": 2560,
+              "netS": 40
+            },
+            {
+              "divisor": 2,
+              "quality": 1,
+              "pitchDeg": 0.017578125,
+              "rows": 8533,
+              "cols": 20480,
+              "netS": 229
+            }
+          ],
+          "noise": {
+            "type": "Seeded Gaussian",
+            "seatTranslationSigmaM": 0.002,
+            "seatRotationSigmaDeg": 0.02,
+            "nominalConfigPositionSigmaM": 0.0015,
+            "nominalConfigRotationSigmaDeg": 0.002,
+            "seatRule": "Configured nonzero uncertainty enables the separate physical jitter. One seeded draw per head persists across phases or stops. The nominal fields are planner priors.",
+            "perHeadRangeBiasSigmaM": 0.001,
+            "perRayRangeSigmaM": 0.0015,
+            "perAxisAngleSigmaArcsec": 19,
+            "beamExitSigmaM": 0.0007495331880577403,
+            "beamSlopeSigmaRad": 0.00010606601717798211,
+            "interpretation": "Independent transverse exit and slope draws. The model uses published accuracy values as sigma proxies, including a persistent bias. Fast scatter is assumed even at 4x. No added aggregate 3D accuracy term, independent 4x improvement or material-dependent scatter."
+          },
+          "role": "precision export, with measured registration"
+        }
+      },
+      {
+        "assetId": "scanner-2",
+        "placement": "roof 2",
+        "mount": "poses.roof[2]",
+        "settings": "focus",
+        "existingRow": "scanner",
+        "manufacturer": "https://knowledge.faro.com/Hardware/Focus/Focus/Technical_Specification_Sheet_for_the_Focus_Laser_Scanner#FocusM_and_FocusS",
+        "specification": "https://media.faro.com/-/media/Project/FARO/FARO/FARO/Resources/2021/01/15/22/34/Tech-Sheet-FARO-Focus-Laser-Scanners-ENG.pdf?rev=cb02264ffcbd4123b82a5c42f29b14be#page=2",
+        "sensing": {
+          "azimuthDeg": 360,
+          "mirrorDeg": 300,
+          "elevationDeg": [
+            -90,
+            60
+          ],
+          "rangeM": [
+            0.6,
+            70
+          ],
+          "darkLimitMAt2pct": 50,
+          "modes": [
+            {
+              "divisor": 16,
+              "quality": 4,
+              "pitchDeg": 0.140625,
+              "rows": 1067,
+              "cols": 2560,
+              "netS": 40
+            },
+            {
+              "divisor": 2,
+              "quality": 1,
+              "pitchDeg": 0.017578125,
+              "rows": 8533,
+              "cols": 20480,
+              "netS": 229
+            }
+          ],
+          "noise": {
+            "type": "Seeded Gaussian",
+            "seatTranslationSigmaM": 0.002,
+            "seatRotationSigmaDeg": 0.02,
+            "nominalConfigPositionSigmaM": 0.0015,
+            "nominalConfigRotationSigmaDeg": 0.002,
+            "seatRule": "Configured nonzero uncertainty enables the separate physical jitter. One seeded draw per head persists across phases or stops. The nominal fields are planner priors.",
+            "perHeadRangeBiasSigmaM": 0.001,
+            "perRayRangeSigmaM": 0.0015,
+            "perAxisAngleSigmaArcsec": 19,
+            "beamExitSigmaM": 0.0007495331880577403,
+            "beamSlopeSigmaRad": 0.00010606601717798211,
+            "interpretation": "Independent transverse exit and slope draws. The model uses published accuracy values as sigma proxies, including a persistent bias. Fast scatter is assumed even at 4x. No added aggregate 3D accuracy term, independent 4x improvement or material-dependent scatter."
+          },
+          "role": "precision export, with measured registration"
+        }
+      },
+      {
+        "assetId": "scanner-3",
+        "placement": "roof 3",
+        "mount": "poses.roof[3]",
+        "settings": "focus",
+        "existingRow": "scanner",
+        "manufacturer": "https://knowledge.faro.com/Hardware/Focus/Focus/Technical_Specification_Sheet_for_the_Focus_Laser_Scanner#FocusM_and_FocusS",
+        "specification": "https://media.faro.com/-/media/Project/FARO/FARO/FARO/Resources/2021/01/15/22/34/Tech-Sheet-FARO-Focus-Laser-Scanners-ENG.pdf?rev=cb02264ffcbd4123b82a5c42f29b14be#page=2",
+        "sensing": {
+          "azimuthDeg": 360,
+          "mirrorDeg": 300,
+          "elevationDeg": [
+            -90,
+            60
+          ],
+          "rangeM": [
+            0.6,
+            70
+          ],
+          "darkLimitMAt2pct": 50,
+          "modes": [
+            {
+              "divisor": 16,
+              "quality": 4,
+              "pitchDeg": 0.140625,
+              "rows": 1067,
+              "cols": 2560,
+              "netS": 40
+            },
+            {
+              "divisor": 2,
+              "quality": 1,
+              "pitchDeg": 0.017578125,
+              "rows": 8533,
+              "cols": 20480,
+              "netS": 229
+            }
+          ],
+          "noise": {
+            "type": "Seeded Gaussian",
+            "seatTranslationSigmaM": 0.002,
+            "seatRotationSigmaDeg": 0.02,
+            "nominalConfigPositionSigmaM": 0.0015,
+            "nominalConfigRotationSigmaDeg": 0.002,
+            "seatRule": "Configured nonzero uncertainty enables the separate physical jitter. One seeded draw per head persists across phases or stops. The nominal fields are planner priors.",
+            "perHeadRangeBiasSigmaM": 0.001,
+            "perRayRangeSigmaM": 0.0015,
+            "perAxisAngleSigmaArcsec": 19,
+            "beamExitSigmaM": 0.0007495331880577403,
+            "beamSlopeSigmaRad": 0.00010606601717798211,
+            "interpretation": "Independent transverse exit and slope draws. The model uses published accuracy values as sigma proxies, including a persistent bias. Fast scatter is assumed even at 4x. No added aggregate 3D accuracy term, independent 4x improvement or material-dependent scatter."
+          },
+          "role": "precision export, with measured registration"
+        }
+      },
+      {
+        "assetId": "scanner-6",
+        "placement": "rover 6",
+        "mount": "poses.parkedS70",
+        "settings": "focus",
+        "existingRow": "scanner",
+        "manufacturer": "https://knowledge.faro.com/Hardware/Focus/Focus/Technical_Specification_Sheet_for_the_Focus_Laser_Scanner#FocusM_and_FocusS",
+        "specification": "https://media.faro.com/-/media/Project/FARO/FARO/FARO/Resources/2021/01/15/22/34/Tech-Sheet-FARO-Focus-Laser-Scanners-ENG.pdf?rev=cb02264ffcbd4123b82a5c42f29b14be#page=2",
+        "sensing": {
+          "azimuthDeg": 360,
+          "mirrorDeg": 300,
+          "elevationDeg": [
+            -60,
+            90
+          ],
+          "rangeM": [
+            0.6,
+            70
+          ],
+          "darkLimitMAt2pct": 50,
+          "modes": [
+            {
+              "divisor": 4,
+              "quality": 1,
+              "pitchDeg": 0.03515625,
+              "rows": 4267,
+              "cols": 10240,
+              "netS": 75
+            }
+          ],
+          "noise": {
+            "type": "Seeded Gaussian",
+            "seatTranslationSigmaM": 0.002,
+            "seatRotationSigmaDeg": 0.02,
+            "nominalConfigPositionSigmaM": 0.0015,
+            "nominalConfigRotationSigmaDeg": 0.002,
+            "seatRule": "Configured nonzero uncertainty enables the separate physical jitter. One seeded draw per head persists across phases or stops. The nominal fields are planner priors.",
+            "perHeadRangeBiasSigmaM": 0.001,
+            "perRayRangeSigmaM": 0.0015,
+            "perAxisAngleSigmaArcsec": 19,
+            "beamExitSigmaM": 0.0007495331880577403,
+            "beamSlopeSigmaRad": 0.00010606601717798211,
+            "interpretation": "Independent transverse exit and slope draws. The model uses published accuracy values as sigma proxies, including a persistent bias. Fast scatter is assumed even at 4x. No added aggregate 3D accuracy term, independent 4x improvement or material-dependent scatter."
+          },
+          "role": "precision export, with measured registration"
+        }
+      },
+      {
+        "assetId": "scanner-7",
+        "placement": "rover 7",
+        "mount": "poses.parkedS70",
+        "settings": "focus",
+        "existingRow": "scanner",
+        "manufacturer": "https://knowledge.faro.com/Hardware/Focus/Focus/Technical_Specification_Sheet_for_the_Focus_Laser_Scanner#FocusM_and_FocusS",
+        "specification": "https://media.faro.com/-/media/Project/FARO/FARO/FARO/Resources/2021/01/15/22/34/Tech-Sheet-FARO-Focus-Laser-Scanners-ENG.pdf?rev=cb02264ffcbd4123b82a5c42f29b14be#page=2",
+        "sensing": {
+          "azimuthDeg": 360,
+          "mirrorDeg": 300,
+          "elevationDeg": [
+            -60,
+            90
+          ],
+          "rangeM": [
+            0.6,
+            70
+          ],
+          "darkLimitMAt2pct": 50,
+          "modes": [
+            {
+              "divisor": 4,
+              "quality": 1,
+              "pitchDeg": 0.03515625,
+              "rows": 4267,
+              "cols": 10240,
+              "netS": 75
+            }
+          ],
+          "noise": {
+            "type": "Seeded Gaussian",
+            "seatTranslationSigmaM": 0.002,
+            "seatRotationSigmaDeg": 0.02,
+            "nominalConfigPositionSigmaM": 0.0015,
+            "nominalConfigRotationSigmaDeg": 0.002,
+            "seatRule": "Configured nonzero uncertainty enables the separate physical jitter. One seeded draw per head persists across phases or stops. The nominal fields are planner priors.",
+            "perHeadRangeBiasSigmaM": 0.001,
+            "perRayRangeSigmaM": 0.0015,
+            "perAxisAngleSigmaArcsec": 19,
+            "beamExitSigmaM": 0.0007495331880577403,
+            "beamSlopeSigmaRad": 0.00010606601717798211,
+            "interpretation": "Independent transverse exit and slope draws. The model uses published accuracy values as sigma proxies, including a persistent bias. Fast scatter is assumed even at 4x. No added aggregate 3D accuracy term, independent 4x improvement or material-dependent scatter."
+          },
+          "role": "precision export, with measured registration"
+        }
+      },
+      {
+        "assetId": "survey-0",
+        "placement": "temporary",
+        "mount": "survey.model.nominalSitesM",
+        "settings": "survey",
+        "existingRow": "survey",
+        "manufacturer": "https://leica-geosystems.com/-/media/files/leicageosystems/products/datasheets/leica_nova_ts60_ds.pdf?hash=266F462EC744F05D093601AF900133D5&sc_lang=en-us#page=2",
+        "specification": "https://leica-geosystems.com/-/media/files/leicageosystems/products/datasheets/leica_nova_ts60_ds.pdf?hash=266F462EC744F05D093601AF900133D5&sc_lang=en-us#page=2",
+        "sensing": {
+          "azimuthDeg": null,
+          "elevationDeg": null,
+          "prismRangeM": [
+            0.9,
+            3500
+          ],
+          "resolution": "Individual double-face azimuth, elevation and range observations to visible targets and map ties. The model has no raster pitch, discrete return bin, telescope field stop, prism beam footprint or explicit prism range cutoff. The published prism limits are contextual. No use in occupied cloud generation.",
+          "noise": {
+            "setupM": 0.002,
+            "headingRad": 0.0005,
+            "tieM": 0.0005,
+            "centreM": 0.0007,
+            "targetRangeM": 0.0005,
+            "axisRad": 4e-06,
+            "indexRad": 8e-06,
+            "sharedRangeZeroM": 0.00025,
+            "shot": "0.5 arcsec per axis and 0.0006 m + 1 ppm × range, with extra target range noise for sphere shots. Shared eccentricity per target.",
+            "sensorRangePerShotM": "0.0006 + rangeM × 0.000001"
+          },
+          "role": "temporary empty-site observations only"
+        }
+      },
+      {
+        "assetId": "ranger-base-0",
+        "placement": "rover 6",
+        "mount": "poses.docks[0]",
+        "settings": "vehicle",
+        "existingRow": "ranger",
+        "manufacturer": "https://global.agilex.ai/products/ranger-mini-3-omnidirectional-field-robotics",
+        "specification": "https://www.agilex.ai/page/6908c1285e78cfa260412be9?mi=0&rn=RANGER+MINI+3.0",
+        "sensing": {
+          "azimuthDeg": null,
+          "elevationDeg": null,
+          "rangeM": null,
+          "resolution": "Planar pose estimate in metres and radians. There is no optical field, fixed range bin or encoder tick model. Initial and refit uncertainties remain positive.",
+          "noise": {
+            "initialAndRefitSigmaM": 0.005,
+            "initialAndRefitYawSigmaRad": 0.0005,
+            "legYawSigmaRad": 0.00015,
+            "positionSigmaIncrementM": "0.002 + 0.001 × distance in m, per XY axis. Propagate in quadrature with accumulated position and heading drift over the leg.",
+            "correction": "Estimated odometry remains uncertain after measured registration. The parked fit combines position and yaw uncertainty with 2 mm and 0.02 deg seat uncertainty in quadrature.",
+            "observation": "Planar pose estimate in metres and radians. There is no optical field, fixed range bin or encoder tick model. Initial and refit uncertainties remain positive."
+          },
+          "role": "motion and pose feedback only"
+        }
+      },
+      {
+        "assetId": "ranger-base-1",
+        "placement": "rover 7",
+        "mount": "poses.docks[1]",
+        "settings": "vehicle",
+        "existingRow": "ranger",
+        "manufacturer": "https://global.agilex.ai/products/ranger-mini-3-omnidirectional-field-robotics",
+        "specification": "https://www.agilex.ai/page/6908c1285e78cfa260412be9?mi=0&rn=RANGER+MINI+3.0",
+        "sensing": {
+          "azimuthDeg": null,
+          "elevationDeg": null,
+          "rangeM": null,
+          "resolution": "Planar pose estimate in metres and radians. There is no optical field, fixed range bin or encoder tick model. Initial and refit uncertainties remain positive.",
+          "noise": {
+            "initialAndRefitSigmaM": 0.005,
+            "initialAndRefitYawSigmaRad": 0.0005,
+            "legYawSigmaRad": 0.00015,
+            "positionSigmaIncrementM": "0.002 + 0.001 × distance in m, per XY axis. Propagate in quadrature with accumulated position and heading drift over the leg.",
+            "correction": "Estimated odometry remains uncertain after measured registration. The parked fit combines position and yaw uncertainty with 2 mm and 0.02 deg seat uncertainty in quadrature.",
+            "observation": "Planar pose estimate in metres and radians. There is no optical field, fixed range bin or encoder tick model. Initial and refit uncertainties remain positive."
+          },
+          "role": "motion and pose feedback only"
+        }
+      },
+      {
+        "assetId": "ranger-mid-0",
+        "placement": "rover 6",
+        "mount": "mid.model",
+        "settings": "mid",
+        "existingRow": "mid",
+        "manufacturer": "https://terra-1-g.djicdn.com/851d20f7b9f64838a34cd02351370894/Livox/Livox_Mid-360_User_Manual_EN.pdf#page=10",
+        "specification": "https://www.livoxtech.com/mid-360/specs",
+        "sensing": {
+          "azimuthDeg": 360,
+          "localElevationDeg": [
+            -7,
+            52
+          ],
+          "pitchDeg": 24,
+          "minRangeM": 0.2,
+          "elevationKnotsDeg": [
+            -7,
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            52
+          ],
+          "rangeByElevationM": [
+            40,
+            40,
+            38.61,
+            37.54,
+            36.94,
+            36.66,
+            36.44,
+            36.35
+          ],
+          "resolution": "No uniform angular pitch, beam footprint or discrete range quantizer. Nominal shot count differs from retained hits. Intersections are checked before applying independent noise and the noisy near and far gates.",
+          "noise": {
+            "rangeMUnder1": 0.03,
+            "rangeMAtOrAbove1": 0.02,
+            "azimuthDeg": 0.15,
+            "elevationDeg": 0.15
+          },
+          "role": "navigation only"
+        }
+      },
+      {
+        "assetId": "ranger-mid-1",
+        "placement": "rover 7",
+        "mount": "mid.model",
+        "settings": "mid",
+        "existingRow": "mid",
+        "manufacturer": "https://terra-1-g.djicdn.com/851d20f7b9f64838a34cd02351370894/Livox/Livox_Mid-360_User_Manual_EN.pdf#page=10",
+        "specification": "https://www.livoxtech.com/mid-360/specs",
+        "sensing": {
+          "azimuthDeg": 360,
+          "localElevationDeg": [
+            -7,
+            52
+          ],
+          "pitchDeg": 24,
+          "minRangeM": 0.2,
+          "elevationKnotsDeg": [
+            -7,
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            52
+          ],
+          "rangeByElevationM": [
+            40,
+            40,
+            38.61,
+            37.54,
+            36.94,
+            36.66,
+            36.44,
+            36.35
+          ],
+          "resolution": "No uniform angular pitch, beam footprint or discrete range quantizer. Nominal shot count differs from retained hits. Intersections are checked before applying independent noise and the noisy near and far gates.",
+          "noise": {
+            "rangeMUnder1": 0.03,
+            "rangeMAtOrAbove1": 0.02,
+            "azimuthDeg": 0.15,
+            "elevationDeg": 0.15
+          },
+          "role": "navigation only"
+        }
+      },
+      {
+        "assetId": "ranger-sick-0",
+        "placement": "rover 6",
+        "mount": "protection.model.front",
+        "settings": "protection",
+        "existingRow": "sick",
+        "manufacturer": "https://www.sick.com/media/pdf/6/46/946/dataSheet_MICS3-AAAZ55AZ1P01_1075843_en.pdf#page=2",
+        "specification": "https://www.sick.com/media/pdf/6/46/946/dataSheet_MICS3-AAAZ55AZ1P01_1075843_en.pdf#page=2",
+        "sensing": {
+          "horizontalDeg": 275,
+          "planeHeightM": 0.15,
+          "angularStepDeg": 0.39,
+          "protectiveRangeM": 5.5,
+          "sampledRadiusFromBaseM": 1.225,
+          "rangeOutput": false,
+          "resolution": "706 planar directions at each modeled poll, boolean output",
+          "noise": "No stochastic measurement or false-negative model",
+          "role": "protective flag only"
+        }
+      },
+      {
+        "assetId": "ranger-sick-1",
+        "placement": "rover 6",
+        "mount": "protection.model.rear",
+        "settings": "protection",
+        "existingRow": "sick",
+        "manufacturer": "https://www.sick.com/media/pdf/6/46/946/dataSheet_MICS3-AAAZ55AZ1P01_1075843_en.pdf#page=2",
+        "specification": "https://www.sick.com/media/pdf/6/46/946/dataSheet_MICS3-AAAZ55AZ1P01_1075843_en.pdf#page=2",
+        "sensing": {
+          "horizontalDeg": 275,
+          "planeHeightM": 0.15,
+          "angularStepDeg": 0.39,
+          "protectiveRangeM": 5.5,
+          "sampledRadiusFromBaseM": 1.225,
+          "rangeOutput": false,
+          "resolution": "706 planar directions at each modeled poll, boolean output",
+          "noise": "No stochastic measurement or false-negative model",
+          "role": "protective flag only"
+        }
+      },
+      {
+        "assetId": "ranger-sick-2",
+        "placement": "rover 7",
+        "mount": "protection.model.front",
+        "settings": "protection",
+        "existingRow": "sick",
+        "manufacturer": "https://www.sick.com/media/pdf/6/46/946/dataSheet_MICS3-AAAZ55AZ1P01_1075843_en.pdf#page=2",
+        "specification": "https://www.sick.com/media/pdf/6/46/946/dataSheet_MICS3-AAAZ55AZ1P01_1075843_en.pdf#page=2",
+        "sensing": {
+          "horizontalDeg": 275,
+          "planeHeightM": 0.15,
+          "angularStepDeg": 0.39,
+          "protectiveRangeM": 5.5,
+          "sampledRadiusFromBaseM": 1.225,
+          "rangeOutput": false,
+          "resolution": "706 planar directions at each modeled poll, boolean output",
+          "noise": "No stochastic measurement or false-negative model",
+          "role": "protective flag only"
+        }
+      },
+      {
+        "assetId": "ranger-sick-3",
+        "placement": "rover 7",
+        "mount": "protection.model.rear",
+        "settings": "protection",
+        "existingRow": "sick",
+        "manufacturer": "https://www.sick.com/media/pdf/6/46/946/dataSheet_MICS3-AAAZ55AZ1P01_1075843_en.pdf#page=2",
+        "specification": "https://www.sick.com/media/pdf/6/46/946/dataSheet_MICS3-AAAZ55AZ1P01_1075843_en.pdf#page=2",
+        "sensing": {
+          "horizontalDeg": 275,
+          "planeHeightM": 0.15,
+          "angularStepDeg": 0.39,
+          "protectiveRangeM": 5.5,
+          "sampledRadiusFromBaseM": 1.225,
+          "rangeOutput": false,
+          "resolution": "706 planar directions at each modeled poll, boolean output",
+          "noise": "No stochastic measurement or false-negative model",
+          "role": "protective flag only"
+        }
+      }
+    ],
+    "pairedSuspension": {
+      "assets": [
+        "suspension-0",
+        "suspension-1",
+        "suspension-2",
+        "suspension-3"
+      ],
+      "reference": "docs/hardware/paired/bom.md#roof-support",
+      "billKey": "suspension",
+      "unitAllowanceUsd": [
+        400,
+        1050
+      ],
+      "countedDevices": 0,
+      "state": "The released bill includes the roof-support section. engineDocument.present describes only the original simulation commit. The estimate covers four supports at $400–$1,050 each. Structural attachment, retention, routing and installed costs require verification.",
+      "engineDocument": {
+        "commit": "dea184d972aaefa5f24d59ae53a2f56c4f346f89",
+        "path": "docs/hardware/paired/bom.md",
+        "present": false
+      },
+      "projectedPackageDocument": {
+        "path": "docs/hardware/paired/bom.md",
+        "anchor": "roof-support",
+        "reference": "docs/hardware/paired/bom.md#roof-support"
+      }
+    },
+    "sourceBill": {
+      "currency": "USD",
+      "integerUnit": "cent",
+      "rowCount": 29,
+      "assetCount": 157,
+      "countedDeviceCount": 15,
+      "deviceRowsCents": [
+        16947858,
+        22564822
+      ],
+      "allSourceRowsCents": [
+        20383234,
+        27871226
+      ],
+      "rows": {
+        "scanner": {
+          "model": "FARO Focus S70",
+          "quantity": 6,
+          "assets": [
+            "scanner-0",
+            "scanner-1",
+            "scanner-2",
+            "scanner-3",
+            "scanner-6",
+            "scanner-7"
+          ],
+          "device": true,
+          "unitCents": [
+            1617000,
+            1949603
+          ],
+          "extendedCents": [
+            9702000,
+            11697618
+          ],
+          "sourceStrings": [
+            "https://topotrade.com/en/equipment/faro-laser-scanner-s70-907631919512",
+            "https://www.ebay.com/itm/267631694968"
+          ],
+          "code": [
+            "config/hybrid.ts:121-124"
+          ]
+        },
+        "survey": {
+          "model": "Leica Nova TS60 I",
+          "quantity": 1,
+          "assets": [
+            "survey-0"
+          ],
+          "device": true,
+          "unitCents": [
+            3094600,
+            3750000
+          ],
+          "extendedCents": [
+            3094600,
+            3750000
+          ],
+          "sourceStrings": [
+            "https://topotrade.com/en/equipment/leica-ts60-0-5-imaging-total-station-with-accessories-fdd5ec8a98e4",
+            "https://oventosystems.com/total-stations/leica-geosystems-ts60/"
+          ],
+          "code": [
+            "config/hybrid.ts:125-128"
+          ]
+        },
+        "tripod": {
+          "model": "Leica GST120-9 tripod",
+          "quantity": 1,
+          "assets": [
+            "tripod-0"
+          ],
+          "device": false,
+          "unitCents": [
+            52500,
+            54000
+          ],
+          "extendedCents": [
+            52500,
+            54000
+          ],
+          "sourceStrings": [
+            "https://shop.leica-geosystems.com/survey/accessory/geosystems/leica-gst120-9-wooden-tripod/buy",
+            "https://shop.leica-geosystems.com/reality-capture/accessory/rtc/gst120-9-wooden-tripod/buy"
+          ],
+          "code": [
+            "config/hybrid.ts:129-132"
+          ]
+        },
+        "prism": {
+          "model": "Leica GPH1P reference prism",
+          "quantity": 1,
+          "assets": [
+            "prism-0"
+          ],
+          "device": false,
+          "unitCents": [
+            190000,
+            196000
+          ],
+          "extendedCents": [
+            190000,
+            196000
+          ],
+          "sourceStrings": [
+            "https://www.allenprecision.com/shop/1-106737-555631-gph1p-single-prism-assembly-1350",
+            "https://shop.leica-geosystems.com/survey/accessory/geosystems/leica-gph1p-single-prism-precision-reflector/buy"
+          ],
+          "code": [
+            "config/hybrid.ts:133-136"
+          ]
+        },
+        "target": {
+          "model": "Omni 4130 100 mm sphere",
+          "quantity": 48,
+          "assets": [
+            "target-0",
+            "target-1",
+            "target-2",
+            "target-3",
+            "target-4",
+            "target-5",
+            "target-6",
+            "target-7",
+            "target-8",
+            "target-9",
+            "target-10",
+            "target-11",
+            "target-12",
+            "target-13",
+            "target-14",
+            "target-15",
+            "target-16",
+            "target-17",
+            "target-18",
+            "target-19",
+            "target-20",
+            "target-21",
+            "target-22",
+            "target-23",
+            "target-24",
+            "target-25",
+            "target-26",
+            "target-27",
+            "target-28",
+            "target-29",
+            "target-30",
+            "target-31",
+            "target-32",
+            "target-33",
+            "target-34",
+            "target-35",
+            "target-36",
+            "target-37",
+            "target-38",
+            "target-39",
+            "target-40",
+            "target-41",
+            "target-42",
+            "target-43",
+            "target-44",
+            "target-45",
+            "target-46",
+            "target-47"
+          ],
+          "device": false,
+          "unitCents": [
+            20875,
+            20875
+          ],
+          "extendedCents": [
+            1002000,
+            1002000
+          ],
+          "sourceStrings": [
+            "https://surveypro.us.com/products/100mm-scanner-sphere-with-prism-1"
+          ],
+          "code": [
+            "config/hybrid.ts:137-139"
+          ]
+        },
+        "seat": {
+          "model": "SECO 5114-050 mounts",
+          "quantity": 48,
+          "assets": [
+            "seat-0",
+            "seat-1",
+            "seat-2",
+            "seat-3",
+            "seat-4",
+            "seat-5",
+            "seat-6",
+            "seat-7",
+            "seat-8",
+            "seat-9",
+            "seat-10",
+            "seat-11",
+            "seat-12",
+            "seat-13",
+            "seat-14",
+            "seat-15",
+            "seat-16",
+            "seat-17",
+            "seat-18",
+            "seat-19",
+            "seat-20",
+            "seat-21",
+            "seat-22",
+            "seat-23",
+            "seat-24",
+            "seat-25",
+            "seat-26",
+            "seat-27",
+            "seat-28",
+            "seat-29",
+            "seat-30",
+            "seat-31",
+            "seat-32",
+            "seat-33",
+            "seat-34",
+            "seat-35",
+            "seat-36",
+            "seat-37",
+            "seat-38",
+            "seat-39",
+            "seat-40",
+            "seat-41",
+            "seat-42",
+            "seat-43",
+            "seat-44",
+            "seat-45",
+            "seat-46",
+            "seat-47"
+          ],
+          "device": false,
+          "unitCents": [
+            7807,
+            9758
+          ],
+          "extendedCents": [
+            374736,
+            468384
+          ],
+          "sourceStrings": [
+            "https://aaisurvey.com/collections/accessories-1/products/seco-single-mag-mount-with-5-8-x-11-tip"
+          ],
+          "code": [
+            "config/hybrid.ts:140-142"
+          ]
+        },
+        "adapter": {
+          "model": "Lidaholics Focus S overhead adapter",
+          "quantity": 4,
+          "assets": [
+            "adapter-0",
+            "adapter-1",
+            "adapter-2",
+            "adapter-3"
+          ],
+          "device": false,
+          "unitCents": [
+            45360,
+            45360
+          ],
+          "extendedCents": [
+            181440,
+            181440
+          ],
+          "sourceStrings": [
+            "https://www.lidaholics.com/product/overhead-3d-safety-adapter-for-faro-focus-s-focus-m-focus-premium-focus-core-5-8-inch-female-thread"
+          ],
+          "code": [
+            "config/hybrid.ts:143-145"
+          ]
+        },
+        "ceilingPlate": {
+          "model": "Chief CMA395W angled adapter",
+          "quantity": 4,
+          "assets": [
+            "ceilingPlate-0",
+            "ceilingPlate-1",
+            "ceilingPlate-2",
+            "ceilingPlate-3"
+          ],
+          "device": false,
+          "unitCents": [
+            5995,
+            6640
+          ],
+          "extendedCents": [
+            23980,
+            26560
+          ],
+          "sourceStrings": [
+            "https://www.bhphotovideo.com/c/product/462529-REG/Chief_CMA395W_CMA_395_Angled_Ceiling_Plate.html",
+            "https://www.bhphotovideo.com/c/product/462529-REG/Chief_CMA395W_CMA_395_Angled_Ceiling_Plate.html/overview"
+          ],
+          "code": [
+            "config/hybrid.ts:148-151"
+          ]
+        },
+        "supply": {
+          "model": "FARO Focus QuickCharge supply",
+          "quantity": 6,
+          "assets": [
+            "supply-0",
+            "supply-1",
+            "supply-2",
+            "supply-3",
+            "supply-4",
+            "supply-5"
+          ],
+          "device": false,
+          "unitCents": [
+            12500,
+            12500
+          ],
+          "extendedCents": [
+            75000,
+            75000
+          ],
+          "sourceStrings": [
+            "https://shop.everscan.com/catalog/accessories/batteries-chargers/faro-focus-s-focus-m-focus-premium-focus-core-and-scanlocalizer-quickcharge-power-supply/"
+          ],
+          "code": [
+            "config/hybrid.ts:154-156"
+          ]
+        },
+        "relay": {
+          "model": "IDEM SCR21-280001-P",
+          "quantity": 1,
+          "assets": [
+            "relay-0"
+          ],
+          "device": false,
+          "unitCents": [
+            17700,
+            17700
+          ],
+          "extendedCents": [
+            17700,
+            17700
+          ],
+          "sourceStrings": [
+            "https://www.automationdirect.com/adc/shopping/catalog/safety/safety_relay_modules/2-channel_e-stop_-z-_safety_gate_relays/scr21-280001-p"
+          ],
+          "code": [
+            "config/hybrid.ts:157-159"
+          ]
+        },
+        "stop": {
+          "model": "Schneider Harmony XB4 station",
+          "quantity": 1,
+          "assets": [
+            "stop-0"
+          ],
+          "device": false,
+          "unitCents": [
+            8000,
+            25000
+          ],
+          "extendedCents": [
+            8000,
+            25000
+          ],
+          "sourceStrings": [
+            "https://gmr-hack-26.vercel.app/files/sample-bom.pdf#page=4"
+          ],
+          "code": [
+            "config/hybrid.ts:160-162"
+          ]
+        },
+        "host": {
+          "model": "Neousys Nuvo-9160GC",
+          "quantity": 1,
+          "assets": [
+            "host-0"
+          ],
+          "device": false,
+          "unitCents": [
+            175000,
+            350000
+          ],
+          "extendedCents": [
+            175000,
+            350000
+          ],
+          "sourceStrings": [
+            "https://gmr-hack-26.vercel.app/files/sample-bom.pdf#page=3"
+          ],
+          "code": [
+            "config/hybrid.ts:163-165"
+          ]
+        },
+        "gpu": {
+          "model": "PNY RTX 2000 Ada 16 GB",
+          "quantity": 1,
+          "assets": [
+            "gpu-0"
+          ],
+          "device": false,
+          "unitCents": [
+            62500,
+            100800
+          ],
+          "extendedCents": [
+            62500,
+            100800
+          ],
+          "sourceStrings": [
+            "https://gmr-hack-26.vercel.app/files/sample-bom.pdf#page=3"
+          ],
+          "code": [
+            "config/hybrid.ts:166-168"
+          ]
+        },
+        "memoryAndNetwork": {
+          "model": "64 GB RAM + 2 TB + dual 10 GbE",
+          "quantity": 1,
+          "assets": [
+            "memoryAndNetwork-0"
+          ],
+          "device": false,
+          "unitCents": [
+            60000,
+            130000
+          ],
+          "extendedCents": [
+            60000,
+            130000
+          ],
+          "sourceStrings": [
+            "https://gmr-hack-26.vercel.app/files/sample-bom.pdf#page=3"
+          ],
+          "code": [
+            "config/hybrid.ts:169-171"
+          ]
+        },
+        "accessPoint": {
+          "model": "UniFi U7 Pro",
+          "quantity": 2,
+          "assets": [
+            "accessPoint-0",
+            "accessPoint-1"
+          ],
+          "device": false,
+          "unitCents": [
+            18900,
+            18900
+          ],
+          "extendedCents": [
+            37800,
+            37800
+          ],
+          "sourceStrings": [
+            "https://store.ui.com/us/en/products/u7-pro?variant=u7-pro-us"
+          ],
+          "code": [
+            "config/hybrid.ts:172-174"
+          ]
+        },
+        "switch": {
+          "model": "UniFi Lite 8 PoE",
+          "quantity": 1,
+          "assets": [
+            "switch-0"
+          ],
+          "device": false,
+          "unitCents": [
+            10900,
+            10900
+          ],
+          "extendedCents": [
+            10900,
+            10900
+          ],
+          "sourceStrings": [
+            "https://store.ui.com/us/en/category/switching-utility/products/usw-lite-8-poe"
+          ],
+          "code": [
+            "config/hybrid.ts:175-177"
+          ]
+        },
+        "suspension": {
+          "model": "Provisional reduced suspended member, transition and cable restraint",
+          "quantity": 4,
+          "assets": [
+            "suspension-0",
+            "suspension-1",
+            "suspension-2",
+            "suspension-3"
+          ],
+          "device": false,
+          "unitCents": [
+            40000,
+            105000
+          ],
+          "extendedCents": [
+            160000,
+            420000
+          ],
+          "sourceStrings": [
+            "docs/hardware/paired/bom.md#roof-support"
+          ],
+          "code": [
+            "config/hybrid.ts:199-200"
+          ]
+        },
+        "ranger": {
+          "model": "AgileX Ranger Mini 3.0",
+          "quantity": 2,
+          "assets": [
+            "ranger-base-0",
+            "ranger-base-1"
+          ],
+          "device": true,
+          "unitCents": [
+            1369595,
+            1750000
+          ],
+          "extendedCents": [
+            2739190,
+            3500000
+          ],
+          "sourceStrings": [
+            "https://www.trossenrobotics.com/ranger-mini-3-0",
+            "https://www.robotsusa.com/Agilex-RANGER-MINI-3.htm"
+          ],
+          "code": [
+            "config/ranger.ts:73-74"
+          ]
+        },
+        "mid": {
+          "model": "Livox MID-360",
+          "quantity": 2,
+          "assets": [
+            "ranger-mid-0",
+            "ranger-mid-1"
+          ],
+          "device": true,
+          "unitCents": [
+            90000,
+            98000
+          ],
+          "extendedCents": [
+            180000,
+            196000
+          ],
+          "sourceStrings": [
+            "https://mylidarstore.com/products/livox-mid-360-3d-lidar",
+            "https://www.ebay.com/itm/317769708515"
+          ],
+          "code": [
+            "config/ranger.ts:75-76"
+          ]
+        },
+        "sick": {
+          "model": "SICK microScan3 Core I/O 1075843",
+          "quantity": 4,
+          "assets": [
+            "ranger-sick-0",
+            "ranger-sick-1",
+            "ranger-sick-2",
+            "ranger-sick-3"
+          ],
+          "device": true,
+          "unitCents": [
+            308017,
+            855301
+          ],
+          "extendedCents": [
+            1232068,
+            3421204
+          ],
+          "sourceStrings": [
+            "https://us.wiautomation.com/sick/general-automation/sensors/1075843",
+            "https://www.digikey.com/en/products/detail/sick-inc/1075843/22680515"
+          ],
+          "code": [
+            "config/ranger.ts:77-79"
+          ]
+        },
+        "mobileAdapter": {
+          "model": "Lidaholics Focus S overhead adapter",
+          "quantity": 2,
+          "assets": [
+            "ranger-adapter-0",
+            "ranger-adapter-1"
+          ],
+          "device": false,
+          "unitCents": [
+            45360,
+            45360
+          ],
+          "extendedCents": [
+            90720,
+            90720
+          ],
+          "sourceStrings": [
+            "https://www.lidaholics.com/product/overhead-3d-safety-adapter-for-faro-focus-s-focus-m-focus-premium-focus-core-5-8-inch-female-thread"
+          ],
+          "code": [
+            "config/ranger.ts:80-81"
+          ]
+        },
+        "auxiliary": {
+          "model": "EcoFlow RIVER 2 Pro",
+          "quantity": 2,
+          "assets": [
+            "ranger-aux-0",
+            "ranger-aux-1"
+          ],
+          "device": false,
+          "unitCents": [
+            36900,
+            52900
+          ],
+          "extendedCents": [
+            73800,
+            105800
+          ],
+          "sourceStrings": [
+            "https://us.ecoflow.com/collections/river-2-series/products/river-2-pro-portable-power-station"
+          ],
+          "code": [
+            "config/ranger.ts:82-82"
+          ]
+        },
+        "mobileRelay": {
+          "model": "IDEM SCR21-280001-P",
+          "quantity": 1,
+          "assets": [
+            "ranger-relay-0"
+          ],
+          "device": false,
+          "unitCents": [
+            17700,
+            17700
+          ],
+          "extendedCents": [
+            17700,
+            17700
+          ],
+          "sourceStrings": [
+            "https://www.automationdirect.com/adc/shopping/catalog/safety/safety_relay_modules/2-channel_e-stop_-z-_safety_gate_relays/scr21-280001-p"
+          ],
+          "code": [
+            "config/ranger.ts:83-84"
+          ]
+        },
+        "mobileStop": {
+          "model": "Schneider Harmony XB4 station",
+          "quantity": 3,
+          "assets": [
+            "ranger-stop-0",
+            "ranger-stop-1",
+            "ranger-stop-2"
+          ],
+          "device": false,
+          "unitCents": [
+            8000,
+            25000
+          ],
+          "extendedCents": [
+            24000,
+            75000
+          ],
+          "sourceStrings": [
+            "https://gmr-hack-26.vercel.app/files/sample-bom.pdf#page=4"
+          ],
+          "code": [
+            "config/ranger.ts:85-85"
+          ]
+        },
+        "wirelessStop": {
+          "model": "FORT wireless E-stop",
+          "quantity": 2,
+          "assets": [
+            "ranger-wireless-0",
+            "ranger-wireless-1"
+          ],
+          "device": false,
+          "unitCents": [
+            35000,
+            300000
+          ],
+          "extendedCents": [
+            70000,
+            600000
+          ],
+          "sourceStrings": [
+            "https://gmr-hack-26.vercel.app/files/sample-bom.pdf#page=3"
+          ],
+          "code": [
+            "config/ranger.ts:86-86"
+          ]
+        },
+        "mobileHost": {
+          "model": "Neousys Nuvo-9160GC",
+          "quantity": 2,
+          "assets": [
+            "ranger-host-0",
+            "ranger-host-1"
+          ],
+          "device": false,
+          "unitCents": [
+            175000,
+            350000
+          ],
+          "extendedCents": [
+            350000,
+            700000
+          ],
+          "sourceStrings": [
+            "https://gmr-hack-26.vercel.app/files/sample-bom.pdf#page=3"
+          ],
+          "code": [
+            "config/ranger.ts:87-87"
+          ]
+        },
+        "mobileGpu": {
+          "model": "PNY RTX 2000 Ada 16 GB",
+          "quantity": 2,
+          "assets": [
+            "ranger-gpu-0",
+            "ranger-gpu-1"
+          ],
+          "device": false,
+          "unitCents": [
+            62500,
+            100800
+          ],
+          "extendedCents": [
+            125000,
+            201600
+          ],
+          "sourceStrings": [
+            "https://gmr-hack-26.vercel.app/files/sample-bom.pdf#page=3"
+          ],
+          "code": [
+            "config/ranger.ts:88-88"
+          ]
+        },
+        "mobileMemory": {
+          "model": "64 GB RAM + 2 TB + dual 10 GbE",
+          "quantity": 2,
+          "assets": [
+            "ranger-ram-0",
+            "ranger-ram-1"
+          ],
+          "device": false,
+          "unitCents": [
+            60000,
+            130000
+          ],
+          "extendedCents": [
+            120000,
+            260000
+          ],
+          "sourceStrings": [
+            "https://gmr-hack-26.vercel.app/files/sample-bom.pdf#page=3"
+          ],
+          "code": [
+            "config/ranger.ts:89-89"
+          ]
+        },
+        "bridge": {
+          "model": "Moxa AWK-1137C-US",
+          "quantity": 2,
+          "assets": [
+            "ranger-bridge-0",
+            "ranger-bridge-1"
+          ],
+          "device": false,
+          "unitCents": [
+            66300,
+            80000
+          ],
+          "extendedCents": [
+            132600,
+            160000
+          ],
+          "sourceStrings": [
+            "https://gmr-hack-26.vercel.app/files/sample-bom.pdf#page=3"
+          ],
+          "code": [
+            "config/ranger.ts:90-90"
+          ]
+        }
+      },
+      "roofSupportFilePresent": false,
+      "installedCost": null,
+      "finalBillBound": false,
+      "limits": "Historical 29-line engine estimate only. The released 113-line paired bill supersedes these quantities and prices. See releaseBill for totals and changes to the S70 price, supplies, relays and FORT equipment. The roofSupportFilePresent and finalBillBound flags refer only to this earlier snapshot.",
+      "code": [
+        "config/hybrid.ts:101-116",
+        "config/hybrid.ts:194-215",
+        "config/ranger.ts:7-14",
+        "config/ranger.ts:63-91",
+        "src/shared/hybrid.ts:17-19",
+        "src/core/paired-bill.test.ts:4-11"
+      ],
+      "roofSupportFileScope": "engineCommit"
+    }
+  },
+  "poses": {
+    "roof": [
+      {
+        "id": 0,
+        "xyzM": [
+          -16,
+          -10,
+          27
+        ],
+        "yawDeg": 32.005383208083494,
+        "localRollDeg": 180
+      },
+      {
+        "id": 1,
+        "xyzM": [
+          -16,
+          10,
+          27
+        ],
+        "yawDeg": -32.005383208083494,
+        "localRollDeg": 180
+      },
+      {
+        "id": 2,
+        "xyzM": [
+          16,
+          -10,
+          27
+        ],
+        "yawDeg": 147.99461679191648,
+        "localRollDeg": 180
+      },
+      {
+        "id": 3,
+        "xyzM": [
+          16,
+          10,
+          27
+        ],
+        "yawDeg": -147.99461679191648,
+        "localRollDeg": 180
+      }
+    ],
+    "roofOrientation": "Rz(atan2(-y,-x)) Rx(pi). Zero bearing faces the hall centre. The local yaw sweep reverses apparent handedness in world plan after inversion.",
+    "docks": [
+      {
+        "id": 6,
+        "xyzM": [
+          -11.6,
+          -30,
+          0
+        ],
+        "yawDeg": 90
+      },
+      {
+        "id": 7,
+        "xyzM": [
+          11.6,
+          30,
+          0
+        ],
+        "yawDeg": -90
+      }
+    ],
+    "parkedS70": {
+      "localXYZM": [
+        0,
+        0,
+        0.72
+      ],
+      "localYawPitchRollDeg": [
+        0,
+        0,
+        0
+      ],
+      "poseRule": "Follow estimated base yaw at the settled pose. Actual seat scatter applies inside simulation.",
+      "sameBothRovers": {
+        "profile": "newer",
+        "divisor": 4,
+        "quality": 1,
+        "settleS": 4,
+        "setupS": 10,
+        "netS": 75,
+        "activeS": 85,
+        "stopCapPerRover": 10,
+        "fixedChassisHeading": true,
+        "rule": "Station IDs 6 and 7 keep their own upright hardware, exposure and full-file charge at every admitted stop. A deployed base stays still for exposure and delivery, including the later peer file in a pair. Control and navigation subsets come from that same sweep."
+      }
+    },
+    "mountAssumptions": "Roof suspension and upright adapters are provisional. FARO calls for a rigid locked custom inverted plate, no quick release, unobstructed rotation, support of at least 5 kg and 180 mm cooling clearance. Load path, vibration, cabling and optical offsets need verification.",
+    "refs": [
+      "inverted"
+    ],
+    "code": [
+      "src/sim/focus-seat.ts:5-17",
+      "src/sim/focus.ts:204-218",
+      "src/sim/focus.ts:301-313",
+      "config/hybrid.ts:16-52",
+      "config/hybrid.ts:196-223",
+      "config/ranger.ts:26-61",
+      "src/core/rover-session.ts:95-119",
+      "src/core/rover-session.ts:335-402",
+      "src/shared/ranger-geometry.ts:39-72",
+      "src/shared/ranger-fitment.ts:9-24",
+      "src/shared/ranger-fitment.ts:69-118",
+      "src/sim/ranger-contact.ts:27-71",
+      "src/ui/rover-display.ts:14-35",
+      "src/ui/rover-display.ts:94-109",
+      "src/shared/rover.ts:10-23",
+      "src/ui/rover-finish.ts:176-230"
+    ],
+    "joints": {
+      "roofAndMobile": "Housing joint head moves through −π radians locally for each stationary physical cycle after setup. The mirror samples opposing columns. Only the housing and mirror animate on the mobile scanner. Neither rotation steers the chassis.",
+      "base": "Four steering pivots at local X ±0.247 m and Y ±0.193 m, wheel centres Z 0.1 m. Same steering for crab motion. Steering over ±90° is folded to the opposite signed drive direction. Display roll uses signed travel divided by 0.1 m. Wheel rotation is not a measured encoder stream.",
+      "auxiliaries": "The MID and the two field scanners follow the chassis. They have no actuated aiming joint. Local pitch and yaw are fixed.",
+      "collision": "The mobile S70 uses a conservative yaw envelope, a 48-sided cylinder circumscribing a 125.61 mm radius with a 177.7 mm height at local Z −41.65 mm plus a spindle. Steering changes transformed wheel envelopes. The contact representation differs from detailed playback geometry. Reserved service volumes also count for occlusion and contacts. A reservation or swept envelope hit does not prove contact with a physical surface."
+    }
+  },
+  "focus": {
+    "refs": [
+      "s70",
+      "s70manual",
+      "timing",
+      "earlierTiming"
+    ],
+    "code": [
+      "config/focus-s70.ts:16-93",
+      "src/sim/focus.ts:102-162",
+      "src/sim/focus.ts:165-186",
+      "src/sim/focus.ts:195-217",
+      "src/sim/focus.ts:235-251",
+      "src/sim/focus.ts:277-285",
+      "src/sim/focus.ts:301-313",
+      "src/sim/focus-seat.ts:5-17",
+      "src/sim/traffic.ts:9-16",
+      "src/sim/traffic.ts:115-136",
+      "src/core/hybrid-clock.ts:13-16",
+      "src/planner/registration.ts:14-19",
+      "config/hybrid.ts:19-32",
+      "src/planner/rover-scan.ts:265-304",
+      "src/planner/rover-scan.ts:314-345",
+      "src/sim/ranger-fitment.test.ts:207-269",
+      "src/core/hybrid-session.ts:28-35",
+      "src/core/hybrid-session.ts:228-234",
+      "config/focus-s70.ts:63-67",
+      "config/focus-s70.ts:64-68",
+      "config/focus-s70.ts:69-73",
+      "config/focus-s70.ts:80-84",
+      "config/focus-s70.ts:30-34",
+      "config/focus-s70.ts:31-35",
+      "config/focus-s70.ts:54-58",
+      "config/hybrid.ts:6-10",
+      "config/hybrid.ts:7-11",
+      "config/hybrid.ts:8-12",
+      "config/hybrid.ts:47-51",
+      "src/planner/background.ts:183-187",
+      "src/planner/background.ts:279-283",
+      "src/planner/background.ts:280-284",
+      "src/planner/background.ts:265-275",
+      "src/planner/background.ts:282-286",
+      "src/planner/hybrid.ts:106-111",
+      "src/planner/hybrid.ts:119-123",
+      "src/sim/focus.ts:14-18",
+      "src/sim/focus.ts:217-221",
+      "src/sim/focus.ts:294-298",
+      "src/sim/focus.ts:204-208",
+      "src/sim/focus.ts:212-216",
+      "src/sim/focus.ts:64-68",
+      "src/sim/optics-exposure.ts:11-15",
+      "src/sim/optics-exposure.ts:93-97",
+      "src/core/hybrid-files.ts:334-354",
+      "src/core/hybrid-files.ts:356-362",
+      "src/core/hybrid-files.ts:445-449",
+      "src/planner/background.ts:177-186",
+      "src/planner/background.ts:264-290",
+      "src/planner/hybrid.ts:75-81",
+      "src/planner/hybrid.ts:221-230"
+    ],
+    "published": {
+      "wavelengthNm": 1550,
+      "rangeM": [
+        0.6,
+        70
+      ],
+      "limits": "70 m at 10% and 90% reflectivity. 50 m at 2%, conditional on target and environment.",
+      "horizontalDeg": 360,
+      "mirrorDeg": 300,
+      "fullResolutionCols": 40960,
+      "maximumPointsPerS": 976000,
+      "maximumVerticalHz": 97,
+      "beamDiameterAtExitMm": 2.12,
+      "beamDivergenceMrad": 0.3,
+      "beamDefinition": "Typical full 1/e widths",
+      "angularAccuracyArcsec": 19,
+      "rangeErrorPlusMinusMm": 1,
+      "pointAccuracyMmAt10m25m": [
+        2,
+        3.5
+      ],
+      "idleW": 15,
+      "scanningW": 25,
+      "externalV": 19
+    },
+    "model": {
+      "warmupS": 0,
+      "setupS": 10,
+      "colour": false,
+      "modes": [
+        {
+          "use": "background and discovery",
+          "divisor": 16,
+          "quality": 4,
+          "netS": 40,
+          "derived": {
+            "cols": 2560,
+            "rows": 1067,
+            "grid": 2731520,
+            "pitchDeg": 0.140625,
+            "setupPlusNetS": 50,
+            "nativeMB": 10.626854400000001,
+            "transferS": 0.850148352,
+            "mirrorHz": 32.0,
+            "meanSamplesPerS": 68288.0,
+            "nominalSampleClockHz": 81920.0
+          }
+        },
+        {
+          "use": "control and conditional roof detail",
+          "divisor": 2,
+          "quality": 1,
+          "netS": 229,
+          "derived": {
+            "cols": 20480,
+            "rows": 8533,
+            "grid": 174755840,
+            "pitchDeg": 0.017578125,
+            "setupPlusNetS": 239,
+            "nativeMB": 679.8796520727274,
+            "transferS": 54.390372165818185,
+            "mirrorHz": 44.71615720524017,
+            "meanSamplesPerS": 763125.9388646288,
+            "nominalSampleClockHz": 915786.8995633188
+          }
+        },
+        {
+          "use": "parked rover detail",
+          "divisor": 4,
+          "quality": 1,
+          "netS": 75,
+          "derived": {
+            "cols": 10240,
+            "rows": 4267,
+            "grid": 43694080,
+            "pitchDeg": 0.03515625,
+            "setupPlusNetS": 85,
+            "nativeMB": 169.98983214545456,
+            "transferS": 13.599186571636364,
+            "mirrorHz": 68.26666666666667,
+            "meanSamplesPerS": 582587.7333333333,
+            "nominalSampleClockHz": 699050.6666666666
+          }
+        }
+      ],
+      "timingBasis": "The selected newer profile uses August 2021 pp. 46–47. The earlier comparison uses 2018 pp. 52–53. Timing citations follow the local source comments. Full-file size is a proxy. Verify instrument, firmware, scatter and optical independence.",
+      "raster": "Columns = 40960 / divisor. Rows = round(columns × 150 / 360). Local azimuth starts at -180 deg. Elevation centres end half a pitch below +90 deg. Local -60 to +90 deg nominal gives -90 to +60 deg in world elevation when inverted. Negative 180 deg local housing turn per sweep, two opposite columns per mirror turn. Front rows ascend, back rows descend. Sequence parity swaps the first column. Uniform periods include the blank arc. Timing within a sweep is modeled.",
+      "readout": {
+        "coarse": "Both matched stages read the entire four-head 1/16 grid at 4× quality. Each native angular location is charged once. Returns and exported points are separate quantities.",
+        "control": "Predetermined bands around surveyed targets",
+        "roofDetailMaxRays": 12582912,
+        "roverMaxRays": 6291456,
+        "roverNavigationSubsetMaxRays": 3145728,
+        "roverWindowCap": 4096,
+        "rule": "Selected windows limit decoding only. Charge every full native cycle and file. Raster phase, window selection and byte proxy are model choices.",
+        "code": [
+          "src/planner/hybrid.ts:29-52",
+          "src/shared/rover.ts:11-51",
+          "src/planner/rover-scan.ts:13-31",
+          "src/planner/rover-scan.ts:74-153",
+          "src/core/rover-session.ts:18-52",
+          "src/core/rover-session.ts:257-310",
+          "src/core/rover-session.ts:335-403",
+          "src/core/rover-session.ts:418-445",
+          "src/core/hybrid-audit.ts:29-99",
+          "src/core/hybrid-session.ts:228-234",
+          "src/core/paired-readout.test.ts:1-173",
+          "src/core/hybrid-session.ts:131-135",
+          "src/core/hybrid-session.ts:218-236",
+          "src/shared/rover.ts:11-50",
+          "src/core/rover-session.ts:289-307",
+          "src/core/rover-session.ts:338-346",
+          "src/core/rover-session.ts:389-402",
+          "src/planner/rover-scan.ts:17-26",
+          "src/planner/rover-scan.ts:118-153",
+          "src/core/hybrid-audit.ts:30-76",
+          "src/core/hybrid-audit.ts:90-99"
+        ],
+        "minReciprocalRaysPerHead": 1048576,
+        "tileRays": 65536,
+        "pointLimit": 100663296,
+        "blocks": [
+          32,
+          32
+        ],
+        "detailSectorDeg": [
+          9,
+          9
+        ],
+        "allocation": "Protect the first return wave using four maximum roof budgets. Reserve all selected roof detail rays before the reciprocal phase. Let free be point limit minus retained mobile points and roof reserve. For n remaining stops including h heads at this barrier, base is floor(free / n), zero below 1 Mi and capped at 6 Mi. Both heads use one snapshot. Only a two-head group can increase the base. Once increased, continue protecting 3 Mi per later stop plus two 3 Mi allowances. These two allowances buy no views. Recompute only at the next barrier. Every physical file and sweep remains fully charged.",
+        "filters": "Controls and navigation are frozen before the sweep. Navigation drives fitting. Extra detail may veto travel. It cannot supply positive navigation evidence. Point export still requires a registered fit, foreground support and peer masking. A full angular grid is a count of possible samples.",
+        "pairedBudget": {
+          "initialReturnRoofReserveRays": 50331648,
+          "reciprocalRemainingCapturesMax": 10,
+          "minimumPerHead": 1048576,
+          "maximumPerHead": 6291456,
+          "sameSnapshot": true,
+          "canSpendFutureReturns": false,
+          "eligibleHeads": 2,
+          "maxAdditionalPerHead": 524288,
+          "minAdditionalPerHead": 1024,
+          "protectedReadoutPerStop": 3145728,
+          "extraProtectedSlots": 2,
+          "extraReleasedViews": 0,
+          "safe": "floor((free − (n − h + 2) × 3145728) / h)",
+          "binding": "Allow at most min(6 Mi, safe, base + 0.5 Mi) when the increase is at least 1024 rays per head. Otherwise retain base before protection, or min(base, safe) after protection. Reject loss of protected navigation capacity. Freeze control and navigation selections, then baseline detail, then additional native blocks. Allocations do not guarantee retained points."
+        },
+        "windowMapping": {
+          "ratioToHalf": 8,
+          "bottomRowOffset": -3,
+          "rule": "Clip both ends of a selected angular run to the half-resolution grid. The full nominal precision sweep and native file remain charged.",
+          "firstRowSeedsRequired": true,
+          "eligibleBeforeBudget": "64 × seeds − 24 × firstRowSeeds",
+          "regularSamples": 64,
+          "firstRowSamples": 40,
+          "perHeadBudget": 12582912
+        },
+        "limitsByBarrier": {
+          "configuredCloudLimitPoints": 100663296,
+          "perRoofDetailMaxRays": 12582912,
+          "firstPassPerRoverMaxRays": 6291456,
+          "pointLimitRule": "96 Mi points is the default and maximum. A supplied session limit must be a nonnegative safe integer at or below that ceiling. Use the actual session limit throughout. It is separate from the dynamic per-head ray allowance.",
+          "firstReturnCapacity": "Require file reservation and an eligible return. Retained points plus 4 × 12 Mi roof rays plus 6 Mi rays for each remaining first-sortie exposure must fit the session point limit.",
+          "reciprocalMinWhenAdmitted": 1048576,
+          "reciprocalMaxPerHead": 6291456,
+          "navigationMaxRays": 3145728,
+          "variablePerBarrier": true,
+          "fixedAwardedRays": null,
+          "baseBeforeExtra": "floor((pointLimit − retainedBefore − reservedRoofRays) / remainingStops), zero below 1 Mi rays, capped at 6 Mi rays.",
+          "purpose": "The initial return check protects four maximum roof reservations. The reciprocal calculation reserves the selected roof windows and uses retained points before the barrier. A two-head group shares one snapshot. Any gain is limited by the protected future allowance. Only later barriers see updated retention.",
+          "protection": "Preserve 3 Mi navigation rays per remaining stop plus two protected capacity slots after the first increase. These slots grant zero extra exposures. Navigation is capped at the smaller of 3 Mi and the current allocation. Reject exhaustion. The physical sweep and full native file still count.",
+          "evidence": "Inspect the actual per-barrier base, heads, rays per head, retained count and remaining reserve. The software selects an allowance. It does not guarantee decoded rays, accepted returns or output size."
+        },
+        "measuredHints": {
+          "code": [
+            "src/planner/background.ts:167-172",
+            "src/planner/background.ts:218-248",
+            "src/planner/background.ts:250-290",
+            "src/planner/hybrid.ts:100-111",
+            "src/planner/hybrid.ts:138-149",
+            "src/planner/hybrid.ts:186-197",
+            "src/planner/hybrid.ts:221-230",
+            "src/planner/rover-evidence.ts:32-41",
+            "src/planner/rover-evidence.ts:53-65",
+            "src/planner/rover-evidence.ts:91-112",
+            "src/planner/rover-evidence.ts:169-197",
+            "src/planner/rover-evidence.ts:199-226",
+            "src/planner/rover.ts:71-94",
+            "src/planner/rover-scan.ts:13-36",
+            "src/planner/rover-scan.ts:37-82",
+            "src/planner/rover-scan.ts:83-116",
+            "src/planner/rover-scan.ts:118-153",
+            "src/planner/rover-scan.ts:276-297",
+            "src/planner/rover-scan.ts:322-340",
+            "src/core/hybrid-session.ts:159-169"
+          ],
+          "patchSideM": 0.5,
+          "angularRadiusCells": 1,
+          "requiredCellsIncludingSelf": 3,
+          "absoluteDeltaM": 0.08,
+          "relativeDelta": 0.025,
+          "strictDelta": true,
+          "wrapAzimuth": true,
+          "wrapElevation": false,
+          "lowWorldZExclusiveM": 0.05,
+          "nonOpticalMobileHits": 4,
+          "oneMobileOpticalHit": true,
+          "marginM": 0.58,
+          "navigationBlock": [
+            32,
+            32
+          ],
+          "fringeDivisor": 3,
+          "controlPriority": 1000000,
+          "foregroundExportMinHits": 3,
+          "navigationPromotionMinHits": 3,
+          "eligibleNavigationStride": 16,
+          "mobile": "Only eligible navigation hits advance the one-in-sixteen sample. Their patch needs at least three navigation-supported candidates. Additional detail can qualify a foreground export or veto travel. It cannot promote navigation. The earlier overhead index receives only accepted sampled vertices after peer masking.",
+          "mapping": "At discovery close for each head use the last valid measured change in each angular cell. Its 3 by 3 neighborhood includes the cell itself. At least three changed depths must differ by less than max(0.08 m, 2.5% of that depth). Any supported head can confirm the corresponding half-metre world patch for both rovers before closure.",
+          "targeting": "The first roof observation can seed a tentative patch. Repeated roof hits do not earn mobile votes. Each rover independently clears tentative status for a patch after an optical mobile target vote or four non-optical target votes. These counts are separate from the two distinct source cells required in every navigation layer.",
+          "priority": "Only once some tentative roof patch has been confirmed, divide the primary offer on the surrounding blocks of a still tentative low patch by three. Keep the central block at full priority. Offer maxima protect stronger overlap. Keep the original primary ranking when no roof patch is confirmed. The blind search, control priority and extra detail formula remain in force.",
+          "limit": "A preference can change decoded blocks, subsequent fits, measured support, vetoes, travel, retained counts and later budgets. It cannot itself clear space, remove an obstacle, create a point or reduce the physical scan and transfer charge."
+        }
+      },
+      "noise": {
+        "type": "Seeded Gaussian",
+        "seatTranslationSigmaM": 0.002,
+        "seatRotationSigmaDeg": 0.02,
+        "nominalConfigPositionSigmaM": 0.0015,
+        "nominalConfigRotationSigmaDeg": 0.002,
+        "seatRule": "Configured nonzero uncertainty enables the separate physical jitter. One seeded draw per head persists across phases or stops. The nominal fields are planner priors.",
+        "perHeadRangeBiasSigmaM": 0.001,
+        "perRayRangeSigmaM": 0.0015,
+        "perAxisAngleSigmaArcsec": 19,
+        "beamExitSigmaM": 0.0007495331880577403,
+        "beamSlopeSigmaRad": 0.00010606601717798211,
+        "interpretation": "Independent transverse exit and slope draws. The model uses published accuracy values as sigma proxies, including a persistent bias. Fast scatter is assumed even at 4x. No added aggregate 3D accuracy term, independent 4x improvement or material-dependent scatter."
+      },
+      "mask": "Closest intersection with map, object, rig and control geometry precedes range rejection. Near hits can mask farther returns. Default object cutoff 70 m at unspecified reflectivity. The optional 2% mode cuts off at 50 m and is not selected by the hybrid session. During occupied roof detail, a nearer moving vehicle intercept drops that ray at its modeled native sample time. No interference penalty or synthetic gap filling.",
+      "derivedFloorBlindRadiusM": 0.41569219381653066,
+      "derivedFloorBlindRadiusBasis": "Upright rover S70 on level floor, geometric lower elevation cutoff only.",
+      "localElevationDeg": [
+        -60,
+        90
+      ],
+      "invertedWorldElevationDeg": [
+        -90,
+        60
+      ],
+      "rangeSampling": "Continuous noisy slant distance before Cartesian Float32 export. Neither a separate metric range bin nor a pulse-level mixed-return classifier is modeled. The published accuracy and the angular sampling interval are distinct.",
+      "projection": "Apply the fitted per-frame range correction along the measured ray, using the far term above 50 m and the near term otherwise. Then rotate and translate using the fitted optical frame. The exported pose estimate before fitting is distinct from the fitted transform."
+    }
+  },
+  "survey": {
+    "refs": [
+      "leica",
+      "prism"
+    ],
+    "code": [
+      "src/sim/control-survey.ts:9-19",
+      "src/sim/control-survey.ts:54-149",
+      "src/planner/control.ts:65-105",
+      "src/planner/control.ts:146-157",
+      "src/core/rover-audit.ts:17-24",
+      "config/hybrid.ts:55-100",
+      "config/hybrid.ts:118-139",
+      "config/hybrid.ts:206-223",
+      "src/planner/rover-scan.ts:215-257",
+      "src/core/rover-session.ts:95-117"
+    ],
+    "published": {
+      "angleArcsec": 0.5,
+      "prismConstantMm": 0.6,
+      "prismPpm": 1,
+      "typicalPrismTimeS": 2.4,
+      "prismRangeM": [
+        0.9,
+        3500
+      ]
+    },
+    "model": {
+      "reference": "Leica GPH1P temporary reference, 100 mm spheres with prisms. Datum ties to the building assumed. Sphere concentricity and real datum validity unverified.",
+      "controlCount": 40,
+      "checkCount": 8,
+      "targetDiameterM": 0.1,
+      "minSurveySitesPerTarget": 2,
+      "nominalSitesM": [
+        [
+          -12,
+          -12,
+          1.5
+        ],
+        [
+          -12,
+          12,
+          1.5
+        ],
+        [
+          12,
+          12,
+          1.5
+        ],
+        [
+          12,
+          -12,
+          1.5
+        ]
+      ],
+      "time": {
+        "setupS": 120,
+        "moveS": 90,
+        "relocatePrismS": 60,
+        "combinedShotS": 4,
+        "faceReversalS": 2.9,
+        "formula": "Four setups, three moves. Per setup add one reversal, 2 × visible ties × (60+4) s and 2 × visible sphere sights × 4 s. Use log.survey.clock.totalS. These handling and pointing times are assumed. These durations charge a single instrument. The survey instrument is removed before fixed scanning.",
+        "limit": "The four-second combined pointing and measurement allowance is optimistic. Setups, moves and temporary prism relocation are estimates. The known datum and zero prism eccentricity mean are assumed."
+      },
+      "sigma": {
+        "setupM": 0.002,
+        "headingRad": 0.0005,
+        "tieM": 0.0005,
+        "centreM": 0.0007,
+        "targetRangeM": 0.0005,
+        "axisRad": 4e-06,
+        "indexRad": 8e-06,
+        "sharedRangeZeroM": 0.00025,
+        "shot": "0.5 arcsec per axis and 0.0006 m + 1 ppm × range, with extra target range noise for sphere shots. Shared eccentricity per target.",
+        "sensorRangePerShotM": "0.0006 + rangeM × 0.000001"
+      },
+      "registration": "Both faces. All 40 controls must qualify. Eight separate check sites are withheld and may lack observations. The planner fits measured controls and map overlap. Control fit needs at least four and 70% support, worst residual at most 12 mm and root mean square residual at most 6 mm. Corrections relative to rough fit stay below 20 mm and 0.003 rad. A parked fit also checks five combined seat/odometry sigmas. Refit restores 0.005 m and 0.0005 rad uncertainty. No truth pose enters reconstruction.",
+      "targets": "48 Omni 4130 spheres on SECO 5114-050 mounts, grouped as 40 controls and eight checks. Temporary GPH1P with GST120-9 at commissioning.",
+      "pointing": "Individual double-face azimuth, elevation and range observations to visible targets and map ties. The model has no raster pitch, discrete return bin, telescope field stop, prism beam footprint or explicit prism range cutoff. The published prism limits are contextual. No use in occupied cloud generation.",
+      "angularField": "No explicit telescope field of view in this point-sighting model. Published prism capability and angle precision do not define a raster."
+    }
+  },
+  "mid": {
+    "refs": [
+      "mid",
+      "midManual",
+      "midDrawing"
+    ],
+    "code": [
+      "src/sim/ranger-nav.ts:19-77",
+      "src/sim/ranger.ts:181-190",
+      "src/sim/mobile-sensors.ts:28-31",
+      "config/mobile-rig.json:167-168",
+      "config/ranger.ts:26-39",
+      "src/shared/ranger-geometry.ts:42-53",
+      "src/shared/ranger-fitment.ts:9-24",
+      "src/shared/ranger-fitment.ts:26-67",
+      "src/shared/ranger-fitment.ts:101-118",
+      "assets/products/ranger-details.ts:26-56",
+      "assets/products/ranger.ts:20-40",
+      "src/sim/ranger-contact.ts:46-93",
+      "src/ui/rover-display.ts:14-35",
+      "src/sim/ranger-fitment.test.ts:80-101",
+      "src/sim/ranger-fitment.test.ts:207-269"
+    ],
+    "published": {
+      "wavelengthNm": 905,
+      "horizontalDeg": 360,
+      "verticalDeg": [
+        -7,
+        52
+      ],
+      "blindZoneM": 0.1,
+      "rangeAt100klxM": {
+        "10pct": 40,
+        "80pct": 70
+      },
+      "firstReturnsPerS": 200000,
+      "typicalHz": 10,
+      "precision": "At 80% reflectivity, range sigma up to 20 mm at 10 m and 30 mm at 0.2 m. Angular sigma below 0.15 degrees."
+    },
+    "model": {
+      "localXYZM": [
+        0.42,
+        0,
+        0.48
+      ],
+      "localRotationYDeg": 24,
+      "senseS": 0.2,
+      "derivedPulsesPerRead": 40000,
+      "nearM": 0.2,
+      "localElevationKnotsDeg": [
+        -7,
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        52
+      ],
+      "approxRangeAt10pctM": [
+        40,
+        40,
+        38.61,
+        37.54,
+        36.94,
+        36.66,
+        36.44,
+        36.35
+      ],
+      "sigma": {
+        "rangeMUnder1": 0.03,
+        "rangeMAtOrAbove1": 0.02,
+        "azimuthDeg": 0.15,
+        "elevationDeg": 0.15
+      },
+      "sampling": "Approximate nonrepeating first returns, two nominal frames. Range gates use sensor-local elevation, linearly interpolated from an estimated 10% curve. Near threshold and full range noise profile are simulation choices. Map, object, peer, self and installed hardware can mask observations. Failed reads contribute no navigation points.",
+      "direction": "Positive local Y rotation tips the forward field down. Forward centre plane spans -31 to +28 deg, rear +17 to +76 deg in a level base frame. 360 deg of azimuth does not imply horizontal coverage in every direction. No object-screening credit for receiver separation.",
+      "noiseBasis": "Model treats the published range precision examples and angular limit as Gaussian proxies across the modeled field. Unverified away from test conditions.",
+      "resolution": "No uniform angular pitch, beam footprint or discrete range quantizer. Nominal shot count differs from retained hits. Intersections are checked before applying independent noise and the noisy near and far gates."
+    },
+    "datumReview": {
+      "reportedDiscrepancyMm": 9,
+      "baselineHousingBottomLocalMm": -38,
+      "baselineHousingTopLocalMm": 22,
+      "baselineOpticalReferenceM": [
+        0.42,
+        0,
+        0.48
+      ],
+      "baselinePitchDeg": 24,
+      "status": "Historical drawing discrepancy corrected once on authored solids. Optical origin and pitch unchanged. The conservative simulator window extends 0.1 mm above the nominal drawing.",
+      "drawingBottomLocalMm": -47,
+      "appliedLocalShiftMm": -9,
+      "seatLocalMm": -47,
+      "carrierLocalMm": -53.35,
+      "bearingTopLocalMm": -59.7,
+      "nominalOuterLocalMm": [
+        -47,
+        13
+      ],
+      "modeledOuterLocalMm": [
+        -47,
+        13.1
+      ],
+      "rearConnectorLocalUMm": -40.3
+    }
+  },
+  "protection": {
+    "refs": [
+      "sick"
+    ],
+    "code": [
+      "src/sim/ranger-nav.ts:80-136",
+      "src/sim/ranger-motion.ts:49-114",
+      "src/sim/ranger.ts:181-190",
+      "src/sim/ranger.ts:211-223",
+      "src/shared/fleet.ts:8-13",
+      "config/ranger.ts:26-39",
+      "src/shared/ranger-geometry.ts:53-62",
+      "src/ui/rover-display.ts:14-35",
+      "src/sim/ranger-contact.ts:46-93",
+      "src/planner/rover-evidence.ts:10-41",
+      "src/planner/rover-evidence.ts:99-150",
+      "src/planner/rover-evidence.ts:151-167",
+      "src/planner/rover-evidence.ts:169-197",
+      "src/planner/rover-evidence.ts:199-226",
+      "src/planner/rover-evidence.ts:229-251",
+      "src/planner/rover-evidence.ts:253-265",
+      "src/planner/rover-evidence.ts:267-306",
+      "src/sim/ranger-motion.ts:50-89",
+      "src/sim/ranger-contact.ts:134-207"
+    ],
+    "published": {
+      "protectiveRangeM": 5.5,
+      "warningRangeM": 40,
+      "angularFieldDeg": 275,
+      "angularStepDeg": 0.39,
+      "responseS": 0.07,
+      "supplementM": 0.065,
+      "typicalPowerW": 7
+    },
+    "model": {
+      "front": {
+        "xyzM": [
+          0.435,
+          0.32,
+          0.15
+        ],
+        "yawDeg": 45
+      },
+      "rear": {
+        "xyzM": [
+          -0.435,
+          -0.32,
+          0.15
+        ],
+        "yawDeg": 225
+      },
+      "derivedBeamsPerPlane": 706,
+      "derivedProtectionRadiusM": 1.225,
+      "derivation": "0.68 m envelope + 0.065 m supplement + 0.6 × 0.2 m latency travel + 0.6² / (2 × 0.5) m braking. Base-centred circle clipped by range and self-mask. The separate fleet brake bound includes one additional response period.",
+      "observation": "Two boolean protective-field states per interrogated rover. No range output to navigation or final cloud. No stochastic rain, contamination, reflectivity, minimum object size, beam spread, metric quantization or calibrated detection probability. No explicit minimum range gate is applied to this ray test. The 40 m warning-field rating plays no part in the MID receiver condition.",
+      "coverage": "Discrete sampling only. A 0.2 s sense checks at 0, 0.07 and 0.14 s. A drive reads initially, then from rolling onset at 0.07 s steps until blocked or stopped and, when unblocked, at the endpoint. No periodic polling through latency and steering. A triggered protective stop ends periodic reads. No field records during wait, settle, parked scans, transfer queues or peer-only holds. A stationary peer is not polled continuously. Beam sweeps can miss narrow or high obstructions. The separate simulator contact sweep still spans steering, translation and interrupted braking.",
+      "fieldReport": "Each reading reports device, blocked, shots and durationS. shots / 706 gives modeled plane checks per channel, including broad-phase clear results. The duration covers the command portion, not continuous observation. Exact reading timestamps are not logged individually.",
+      "fixedHeightM": 0.15,
+      "perSensePlanesPerChannel": 3,
+      "derived": {
+        "reactionTravelM": 0.12,
+        "brakingTravelM": 0.36,
+        "sampleLatencyTravelM": 0.042,
+        "maxRollingTriggerToRestS": 1.4,
+        "maxRollingSamplePlusStopS": 1.47,
+        "steeringStartGapBoundS": 3.3415926535897933
+      },
+      "stopLimits": "At modeled cruise, response phase plus 0.2 s latency plus 1.2 s braking gives 0.522 m from the worst sampled phase. The 1.225 m nominal radius itself omits the extra 0.042 m sampling travel. Only 0.023 m of its 0.065 m supplement remains after that travel before other errors. Initial drive blockage refuses translation. A late trigger need not change a stop already in progress. Contact truncation is a numerical interlock. No loaded brake test, dynamic impact model, verified clearance or safety certification.",
+      "angularSpanBetweenOuterSamplesDeg": 274.95,
+      "masks": "The field precomputes body masks using initial steering and a static peer for this command. Paired motion has a separate projected minimum separation proof. State sampling supplies no continuous or elevated obstacle guarantee.",
+      "mapExtensionM": 0.48,
+      "mapInflationBeforeUncertaintyM": 0.83,
+      "mapLimit": "The local route test extends a nonzero segment by 0.480 m and inflates the 0.68 m radius by max(0.15, 0.065) m plus uncertainty. The separate fleet stop bound includes 0.042 m of sample time. These represent different checks. Static floor and optical evidence do not prove detection of every obstacle."
+    }
+  },
+  "vehicle": {
+    "refs": [
+      "ranger",
+      "rangerSpecs",
+      "rangerUrdf",
+      "river"
+    ],
+    "code": [
+      "src/sim/ranger-motion.ts:22-114",
+      "src/sim/ranger.ts:16-73",
+      "src/sim/ranger.ts:112-169",
+      "src/sim/ranger.ts:174-190",
+      "src/sim/ranger.ts:219-249",
+      "src/sim/ranger.ts:269-308",
+      "src/core/rover-audit.ts:17-30",
+      "config/focus-s70.ts:16-25",
+      "src/sim/control-survey.ts:130-149",
+      "config/ranger.ts:16-59",
+      "src/shared/ranger-geometry.ts:12-21",
+      "src/shared/ranger-geometry.ts:42-72",
+      "src/shared/ranger-fitment.ts:1-24",
+      "src/shared/ranger-fitment.ts:26-67",
+      "src/shared/ranger-fitment.ts:69-118",
+      "src/sim/ranger-contact.ts:35-60",
+      "src/sim/ranger-contact.ts:118-132",
+      "src/sim/ranger-contact.ts:149-173",
+      "src/sim/ranger-contact.ts:185-207",
+      "src/planner/rover.ts:352-369",
+      "src/core/rover-session.ts:289-335",
+      "src/core/rover-session.ts:362-403",
+      "config/hybrid.ts:153-157",
+      "config/hybrid.ts:196-223",
+      "src/core/overlap-report.ts:153-198",
+      "src/ui/rover-display.ts:94-109",
+      "src/core/fleet-audit.ts:370-383",
+      "src/sim/ranger-fitment.test.ts:51-101",
+      "src/sim/ranger-fitment.test.ts:273-357",
+      "src/core/parallel-schedule.test.ts:97-105",
+      "src/sim/ranger.test.ts:38-58",
+      "src/sim/ranger-motion.ts:22-48",
+      "src/sim/ranger-motion.ts:81-114",
+      "src/sim/ranger-contact.ts:134-207",
+      "config/ranger.ts:27-61",
+      "src/core/fleet-audit.ts:374-383"
+    ],
+    "published": {
+      "maxSpeedMps": 2,
+      "ratedMovingPayloadKg": 120,
+      "packV": 48,
+      "packAh": 24,
+      "groundClearanceM": 0.105,
+      "trackM": 0.37,
+      "emptyMassKg": 73,
+      "auxWh": 768,
+      "auxACOutputW": 800
+    },
+    "model": {
+      "chassisLwhM": [
+        0.72,
+        0.5,
+        0.345
+      ],
+      "wheelbaseM": 0.494,
+      "trackM": 0.386,
+      "wheelRadiusM": 0.1,
+      "wheelWidthM": 0.08,
+      "loadedEnvelopeLwhM": [
+        1.06,
+        0.82,
+        0.78
+      ],
+      "radiusM": 0.68,
+      "payloadAssumptionKg": 100,
+      "modelConflict": "Pinned OEM xacro uses 386 mm track and 78 kg total_mass. Current AgileX product data list 370 mm and 73 kg. Preserve pinned geometry. Variant, actual loaded mass, centre of gravity, traction and braking are unverified. The 100 kg allowance is provisional, with no dynamic load simulation.",
+      "motion": {
+        "speedMps": 0.6,
+        "accelerationMps2": 0.5,
+        "brakingMps2": 0.5,
+        "steeringRadPerS": 1,
+        "steerRangeDeg": [
+          -90,
+          90
+        ],
+        "latencyS": 0.2,
+        "settleS": 4,
+        "maxLegM": 5,
+        "clearanceM": 0.15,
+        "dockToleranceM": 0.08,
+        "rule": "Fixed heading. Select signed wheel rotation and steer all four before rolling. On uninterrupted legs time equals latency plus steering change divided by rate plus distance divided by peak speed plus half of acceleration and deceleration times. Use the triangular or capped profile. A paired leg publishes at the later end. A steering sweep and a translation sweep including any interrupted braking check contact separately from the sampled fields. No mobile S70 acquisition while driving.",
+        "poseSampleS": 0.1,
+        "poseSampling": "Reference motion trace every 0.1 s plus physical event boundaries. This is distinct from the protective field period."
+      },
+      "odometry": {
+        "initialAndRefitSigmaM": 0.005,
+        "initialAndRefitYawSigmaRad": 0.0005,
+        "legYawSigmaRad": 0.00015,
+        "positionSigmaIncrementM": "0.002 + 0.001 × distance in m, per XY axis. Propagate in quadrature with accumulated position and heading drift over the leg.",
+        "correction": "Estimated odometry remains uncertain after measured registration. The parked fit combines position and yaw uncertainty with 2 mm and 0.02 deg seat uncertainty in quadrature.",
+        "observation": "Planar pose estimate in metres and radians. There is no optical field, fixed range bin or encoder tick model. Initial and refit uncertainties remain positive."
+      },
+      "energy": {
+        "baseWh": 1152,
+        "baseReserveWh": 230.4,
+        "driveW": 384,
+        "idleW": 65,
+        "auxWh": 768,
+        "auxReserveWh": 153.6,
+        "auxW": 440,
+        "auxScanIncrementW": 15,
+        "externalRoof": true,
+        "rule": "Both mobile packs start full at occupancy, pay standby through discovery and queue waits, and reserve estimated exit energy. No recharge in this comparison. Per-head 15/25 W idle/active estimates include setup. Mobile head demand is already inside each auxiliary allowance. Drive draw extrapolates a 3 h load and all integrated consumption remains unverified.",
+        "baseChargeS": 10800,
+        "auxChargeS": 5400,
+        "roofSource": "Four roof heads have four allocated external Focus QuickCharge supplies at nominal 19 V. Two supplies power the mobile pair from their respective auxiliary budgets. Across all six heads the released bill prices five supplies separately and includes one in the kit. No separate internal Focus battery depletion is simulated. External availability, wiring and efficiency remain assumptions.",
+        "auxiliaryDemand": "Warm allowance per rover includes the mobile head, auxiliary loads and conversion losses. Add 15 W only during scan setup and acquisition. Do not add separate 15/25 W head reporting to pack consumption.",
+        "powerAccounting": "From occupiedStartS integrate each base once per interval. Pay driveW through driveEndS when present or the solo drive endS. Pay idleW during the remaining peer wait. Auxiliary active time is command.activeS within the scan interval. Both packs pay discovery and tail waits. Roof heads are metered after survey. Link and host energy are not independent modeled loads.",
+        "reserve": "Both packs retain 20% plus forecast exit energy. The simulator checks a direct return with three position sigmas, start, steering, braking, sense and settle allowances. The planner also budgets measured retreat and peer time. The conservative split planner forecast uses ceil(124 + 4 × 54.3904 + 2 × 13.5992) = 369 s per possible scan. This is an energy preflight allowance, separate from the actual cycle.",
+        "charging": "Only a lower-level command models linear refill to capacity when parked within 0.08 m of dock, subject to peer reserve. The selected fleet controller rejects charge commands and has no swap operation. Finite mission only. The modeled refill durations do not establish equipment or fleet turnaround.",
+        "surveyPower": "The simulated temporary TS60 consumes survey time. No instrument or prism-handling power budget, battery depletion or charging ledger exists. No physical commissioning, uptime or repeated unattended operation is claimed.",
+        "auxActiveW": 455,
+        "coldStartModeled": false,
+        "poweredAtOccupancy": true,
+        "chargeDuringComparison": false,
+        "forecast": "Each independent controller budgets both packs, the current sortie and peer waits. Test strict reserve plus 384 W drive and 455 W auxiliary forecasts. The controller also checks affordable retreat. No extension is enabled.",
+        "perCharge": {
+          "fullAtOccupancy": true,
+          "chargeDuringMission": false,
+          "baseCapacityWh": 1152,
+          "baseReserveWh": 230.4,
+          "auxCapacityWh": 768,
+          "auxReserveWh": 153.6,
+          "usableBaseWh": 921.6,
+          "usableAuxWh": 614.4,
+          "baseIdleW": 65,
+          "baseDriveW": 384,
+          "auxIdleW": 440,
+          "auxActiveW": 455,
+          "isolatedTimeToReserveS": {
+            "baseContinuousDrive": 8640.0,
+            "baseIdle": 51042.46153846154,
+            "auxIdle": 5026.909090909091,
+            "auxContinuousActive": 4861.186813186813
+          },
+          "baseRefillModelS": 10800,
+          "auxRefillModelS": 5400,
+          "accounting": "Each simulated invocation starts full at occupancy. Per rover from occupancy to tail end, base Wh = (65 × elapsed seconds + 319 × drive seconds)/3600. Auxiliary Wh = (440 × elapsed seconds + 15 × active seconds)/3600. Include all waits, retreat and discovery once. Truncate interrupted intervals using actual boundaries. Check both battery traces and the stronger retreat forecast. The separate mobile head energy report overlaps this load.",
+          "cyclesPerCharge": null,
+          "limit": "No repeat count measured. For identical measured, positive, unrounded repeat consumption with no inter-run costs, take the minimum over four packs of ceil(usable Wh / repeat Wh) minus one for strict reserves. This arithmetic ceiling omits retreat forecast margins, recovery and cold start. Require actual elapsed intervals and a new authorization check at every departure. Lower-level refill times impose no operational turnaround guarantee."
+        },
+        "isolatedLoads": {
+          "newer": {
+            "discoveryStandbyPerRoverWh": {
+              "base": 0.9641773809777778,
+              "aux": 6.526739194311111
+            },
+            "discoveryPerExternalRoofHeadWh": 0.3613913614222222,
+            "soloShutterAndFile": {
+              "elapsedS": 98.59918657163637,
+              "baseIdleWh": 1.7802630908767676,
+              "auxExposingWh": 12.405178358755556,
+              "auxWaitingWh": 12.051011692088888,
+              "activeIncrementWh": 0.3541666666666667
+            },
+            "pairedShuttersAndFiles": {
+              "elapsedS": 112.19837314327273,
+              "baseIdleWh": 2.0258039595313133,
+              "auxExposingWh": 14.067301161955555,
+              "auxWaitingWh": 13.71313449528889,
+              "activeIncrementWh": 0.3541666666666667
+            },
+            "basis": "Unqueued batches. Each rover pays its own 65 W standby and 440 W auxiliary draw. Only exposing rovers add 15 W through setup and net sweep. During file waits auxiliary draw returns to 440 W. For paired exposures both wait through the last file. No credit for refused or incomplete work."
+          },
+          "earlierComparison": {
+            "discoveryStandbyPerRoverWh": {
+              "base": 1.8127884920888888,
+              "aux": 12.271183638755556
+            },
+            "discoveryPerExternalRoofHeadWh": 0.687780250311111,
+            "soloShutterAndFile": {
+              "elapsedS": 137.59918657163635,
+              "baseIdleWh": 2.484429757543434,
+              "auxExposingWh": 17.33434502542222,
+              "auxWaitingWh": 16.817678358755554,
+              "activeIncrementWh": 0.5166666666666667
+            },
+            "pairedShuttersAndFiles": {
+              "elapsedS": 151.19837314327273,
+              "baseIdleWh": 2.7299706261979795,
+              "auxExposingWh": 18.996467828622222,
+              "auxWaitingWh": 18.479801161955557,
+              "activeIncrementWh": 0.5166666666666667
+            },
+            "basis": "Unqueued batches. Each rover pays its own 65 W standby and 440 W auxiliary draw. Only exposing rovers add 15 W through setup and net sweep. During file waits auxiliary draw returns to 440 W. For paired exposures both wait through the last file. No credit for refused or incomplete work."
+          }
+        }
+      },
+      "contactLimits": "Separate wheel support, steering and translation interval checks use simplified part geometry. The numerical terminal criterion is a half-interval displacement allowance up to 0.000002 m including steering arc. A contact witness can involve an envelope. No claim of physical pose precision or complete real-world clearance.",
+      "installation": {
+        "model": "Authored dimensional equivalents",
+        "proposal": "B9-closed-345",
+        "installation": "Provisional service envelopes, two example harness runs and unresolved spindle coupling.",
+        "physicalCredit": false,
+        "nominalLockMm": 584.5,
+        "trackMm": 386,
+        "catalogTrackMm": 370,
+        "auxiliaryW": 440,
+        "activeIncrementW": 15,
+        "poweredAtOccupancy": true,
+        "chargeDuringComparison": false,
+        "mobileCopies": 2,
+        "boxesM": {
+          "battery": {
+            "role": "retained",
+            "centreM": [
+              -0.22,
+              -0.00075,
+              0.458
+            ],
+            "spanM": [
+              0.26,
+              0.2715,
+              0.226
+            ]
+          },
+          "Nuvo": {
+            "role": "retained",
+            "centreM": [
+              0.205,
+              0.0,
+              0.40025
+            ],
+            "spanM": [
+              0.225,
+              0.24,
+              0.1105
+            ]
+          },
+          "P06": {
+            "role": "body",
+            "centreM": [
+              -0.339825,
+              0.246026,
+              0.500575
+            ],
+            "spanM": [
+              0.26035,
+              0.162052,
+              0.31115
+            ]
+          },
+          "shelf": {
+            "role": "body",
+            "centreM": [
+              -0.435,
+              -0.055,
+              0.341825
+            ],
+            "spanM": [
+              0.15,
+              0.55,
+              0.00635
+            ]
+          },
+          "spliceRight": {
+            "role": "body",
+            "centreM": [
+              -0.32,
+              -0.155,
+              0.355
+            ],
+            "spanM": [
+              0.3,
+              0.02,
+              0.02
+            ]
+          },
+          "GSTRight": {
+            "role": "body",
+            "centreM": [
+              0.238,
+              -0.1965,
+              0.368
+            ],
+            "spanM": [
+              0.22,
+              0.095,
+              0.046
+            ]
+          },
+          "spliceLeft": {
+            "role": "body",
+            "centreM": [
+              -0.32,
+              0.155,
+              0.355
+            ],
+            "spanM": [
+              0.3,
+              0.02,
+              0.02
+            ]
+          },
+          "GSTLeft": {
+            "role": "body",
+            "centreM": [
+              0.238,
+              0.1965,
+              0.368
+            ],
+            "spanM": [
+              0.22,
+              0.095,
+              0.046
+            ]
+          },
+          "upright-428.725": {
+            "role": "body",
+            "centreM": [
+              -0.428725,
+              0.155,
+              0.505
+            ],
+            "spanM": [
+              0.02,
+              0.02,
+              0.28
+            ]
+          },
+          "upright-250.925": {
+            "role": "body",
+            "centreM": [
+              -0.250925,
+              0.155,
+              0.505
+            ],
+            "spanM": [
+              0.02,
+              0.02,
+              0.28
+            ]
+          },
+          "toe": {
+            "role": "body",
+            "centreM": [
+              0.37475,
+              0.0,
+              0.351
+            ],
+            "spanM": [
+              0.1005,
+              0.064,
+              0.012
+            ]
+          }
+        },
+        "reservationBoxesMm": {
+          "IECexitRight": {
+            "min": [
+              48,
+              -228,
+              346
+            ],
+            "max": [
+              128,
+              -165,
+              399
+            ],
+            "role": "keepout"
+          },
+          "DCturnRight": {
+            "min": [
+              348,
+              -318,
+              350
+            ],
+            "max": [
+              423,
+              -175,
+              398
+            ],
+            "role": "keepout"
+          },
+          "IECexitLeft": {
+            "min": [
+              48,
+              165,
+              346
+            ],
+            "max": [
+              128,
+              228,
+              399
+            ],
+            "role": "keepout"
+          },
+          "DCturnLeft": {
+            "min": [
+              348,
+              175,
+              350
+            ],
+            "max": [
+              423,
+              318,
+              398
+            ],
+            "role": "keepout"
+          },
+          "FAROreserve": {
+            "min": [
+              -492,
+              -95,
+              345
+            ],
+            "max": [
+              -382,
+              87,
+              410
+            ],
+            "role": "keepout"
+          },
+          "FAROtailA": {
+            "min": [
+              -492,
+              -143,
+              345
+            ],
+            "max": [
+              -382,
+              -95,
+              410
+            ],
+            "role": "keepout"
+          },
+          "FAROtailB": {
+            "min": [
+              -492,
+              87,
+              345
+            ],
+            "max": [
+              -382,
+              140,
+              410
+            ],
+            "role": "keepout"
+          },
+          "bridgeReserve": {
+            "min": [
+              -490,
+              -325,
+              345
+            ],
+            "max": [
+              -366,
+              -180,
+              635
+            ],
+            "role": "keepout"
+          },
+          "panelEntry": {
+            "min": [
+              -209.65,
+              196,
+              370
+            ],
+            "max": [
+              -129.65,
+              312,
+              480
+            ],
+            "role": "keepout"
+          },
+          "ACcross": {
+            "min": [
+              52,
+              -221,
+              484
+            ],
+            "max": [
+              100,
+              221,
+              514
+            ],
+            "role": "keepout"
+          }
+        },
+        "inclinedPostMm": {
+          "centerXY": [
+            400,
+            0
+          ],
+          "radius": 13,
+          "bottom": 357,
+          "topW": -59.7,
+          "topZ": "480 + (420 − X) tan(24°) − 59.7 / cos(24°)",
+          "sampleZ": {
+            "387": 429.342761,
+            "400": 423.554788,
+            "413": 417.766815
+          },
+          "cut": "The bearing terminates at the inclined carrier underside."
+        },
+        "seatCentreBaseMm": [
+          400.883378,
+          0,
+          437.063363
+        ],
+        "carrierCentreBaseMm": [
+          398.3006,
+          0,
+          431.26235
+        ],
+        "carrierSpanLocalMm": [
+          130,
+          130,
+          12.7
+        ],
+        "midHousingCentreWmm": -32,
+        "midWindowCentreWmm": -1.95,
+        "midWindowHeightMm": 30.1,
+        "unheadedTopMm": 656.15,
+        "spindleTopMm": 584.5,
+        "seatFixings": {
+          "count": 4,
+          "absUmm": 24,
+          "absVmm": 18,
+          "wMm": -63.7,
+          "radiusMm": 6,
+          "heightMm": 8
+        },
+        "angleAndScrewReserves": {
+          "count": 4,
+          "spanMm": [
+            30,
+            20,
+            30
+          ],
+          "xOffsetsFromPostMm": [
+            -40,
+            10
+          ]
+        },
+        "harness": {
+          "navigationPlugLengthMm": 50,
+          "plugNominalRadiusMm": 10,
+          "leadRadiiMm": [
+            4,
+            5
+          ],
+          "bendRadiiMm": [
+            40,
+            49
+          ],
+          "radialAllowanceMm": 0.13,
+          "bendStepDeg": 7.5,
+          "polygonSides": 16
+        },
+        "mask": "All reservation volumes participate in contact and masks. The bridge rendering illustrates a reserved volume. Battery bounds include its panel. Only instrument labels receive the MID-360 prefix. The separate plug and leads remain in self and peer queries.",
+        "lineOfSight": {
+          "originBaseMm": [
+            0,
+            0,
+            720
+          ],
+          "towardBaseMm": [
+            -240,
+            300,
+            590
+          ],
+          "entryBaseMm": [
+            -209.65,
+            262.0625,
+            606.439583
+          ],
+          "depressionDeg": 18.69461,
+          "part": "P06",
+          "maxP06LocalMidElevationDeg": -7.480872,
+          "lowerFieldEdgeDeg": -7,
+          "nominalMarginDeg": 0.480872,
+          "disclosure": "P06 blocks the specified nominal upright S70 segment. The rear MID field sees the S70. The P06 corner leaves about 0.481° below the local MID field. Recheck visibility at seeded poses, including peer masks, registration and floor evidence. No measured effect on performance is inferred."
+        },
+        "massScope": "Partial estimate about 30.76 kg per rover includes stock and packaging allowances. Payload, fasteners, load path and physical clearance are unverified."
+      }
+    }
+  },
+  "guard": {
+    "refs": [
+      "midManual",
+      "mid"
+    ],
+    "code": [
+      "src/shared/fleet.ts:6-53",
+      "src/sim/ranger-nav.ts:19-37",
+      "src/sim/ranger.ts:197-223",
+      "src/sim/ranger.ts:269-287",
+      "config/ranger.ts:26-39",
+      "src/planner/rover.ts:71-124",
+      "src/planner/rover.ts:352-424",
+      "src/planner/rover.ts:470-486",
+      "src/planner/rover.ts:514-617",
+      "src/core/fleet-audit.ts:229-241",
+      "src/core/fleet-audit.ts:274-280",
+      "src/core/fleet-audit.ts:300-309",
+      "src/core/fleet-audit.ts:341-343",
+      "src/core/fleet-audit.ts:370-383",
+      "src/core/rover-session.ts:257-303",
+      "src/core/rover-session.ts:418-445",
+      "src/core/overlap-policy.test.ts:9-35",
+      "src/planner/rover-split.ts:101-115",
+      "src/planner/ray-support.test.ts:8-93",
+      "src/planner/rover-evidence.ts:10-41",
+      "src/planner/rover-evidence.ts:99-150",
+      "src/planner/rover-evidence.ts:151-167",
+      "src/planner/rover-evidence.ts:169-197",
+      "src/planner/rover-evidence.ts:199-226",
+      "src/planner/rover-evidence.ts:229-251",
+      "src/planner/rover-evidence.ts:253-265",
+      "src/planner/rover-evidence.ts:267-306",
+      "src/planner/rover-scan.ts:276-297",
+      "src/planner/rover-scan.ts:328-337",
+      "src/shared/fleet.ts:6-23"
+    ],
+    "model": {
+      "receiverSeparationM": 40,
+      "offsetM": 0.42,
+      "maxPositionSigmaM": 0.045,
+      "maxYawSigmaRad": 0.003,
+      "strictReadRule": "MID read requires finite estimated XY base separation > 40 + 2 × 0.42 + 3 × (sigma6 + sigma7) m, both sigmas positive. Refuse the reading otherwise. Time division alone does not exclude a beam striking an inactive receiver.",
+      "sectorRule": "Use the signed dock difference normalized for the initial split. Reflect the reservation about the measured survey line and exchange owners for the reciprocal sortie. Verify both docks and the retreat. The projection allowance alone cannot authorize travel.",
+      "derived": {
+        "thresholdAtInitialSigmasM": 40.87,
+        "thresholdAtMaxSigmasM": 41.11,
+        "brakeM": 0.522,
+        "marginM": 0.26,
+        "reservePerSideM": 21.202,
+        "minimumProjectedSpanExclusiveM": 42.404,
+        "maxInwardProjectionFromDockExclusiveM": 10.962576788759396,
+        "readThresholdUses": "Euclidean base-centre distance at read time. Projection reserve is a different, stricter geometric test.",
+        "dockDeltaM": [
+          23.2,
+          60
+        ],
+        "initialNormal": [
+          0.36064519288355346,
+          0.9327030850436728
+        ],
+        "dockSpanM": 64.3291535775188
+      },
+      "derivation": "Brake = speed × (latency + response) + speed² / (2 × braking). Margin = 4 × (0.045 + 0.003 × 5) + 0.02. Reserve = half the receiver guard + aperture offset + brake + margin. Inward projection is along the dock axis only.",
+      "support": {
+        "cellM": 0.1,
+        "layers": 6,
+        "mask": 63,
+        "sourceCellsRequiredPerLayer": 2,
+        "ordinaryOffsets": 21,
+        "fringeOffsets": 16,
+        "fringeExclusiveSquaredSteps": [
+          5,
+          13
+        ],
+        "maxCornerSquaredM2": 0.129999999999,
+        "floorAbsZM": 0.012,
+        "bandHeightM": 0.24,
+        "rule": "Require two distinct measured source cells in each of six layers, including the floor. The pair can differ across layers. Repeats from one cell never form a second vote. Ordinary cell offsets have squared length at most 5. For a fringe cell one actual support point must cover all four query corners within the squared bound. No stitching different readings or coordinates.",
+        "exceptions": "A measured registered nonforeground chassis hit within the bounded occupied dock footprint may mark its patch. Free-space marks stop at the allowed portion of measured rays. Extra optical detail can veto only. Unknown floor, missing height layers and occupied cells can still block departure or return."
+      },
+      "unknownRule": "Missing evidence in any required layer blocks travel. Occupied and mapped vetoes still apply. Discrete checks and modeled margins give no physical safety certification.",
+      "receiverVsTarget": "40 m is the conservative modeled direct receiver guard. A different reflected-target model falls to 36.35 m near the top of the field. Neither establishes a physically safe separation.",
+      "room": {
+        "staticMap": {
+          "cellM": 0.6,
+          "sideCells": 144,
+          "obstacleBandM": [
+            1e-05,
+            1.2
+          ],
+          "floorSlabM": [
+            -1e-05,
+            1e-05
+          ],
+          "purpose": "Known hangar geometry. A static obstruction, absent mapped floor or out-of-map query stops the check. This grid also groups the fine cells."
+        },
+        "measuredVeto": {
+          "cellM": 0.1,
+          "sideCells": 864,
+          "subdivisions": 6,
+          "edgeToleranceM": 1e-09,
+          "paddedHeightBandM": [
+            0,
+            1.2
+          ],
+          "closedCells": true,
+          "firstWitnessPerSquare": true,
+          "insertion": "Cover every closed XY square intersecting the full axis-aligned hit pad. Include shared edges and all touching corners. Admit hits whose padded Z interval reaches the height band, including the numerical tolerance. Keep the first measured witness per square for that room.",
+          "inputs": {
+            "roofPadM": 0.035,
+            "parkedDetailPadMinM": 0.035,
+            "parkedNavigationPadMinM": 0.025,
+            "parkedSampledForegroundPadM": 0.035,
+            "parkedTolerance": "5.8 × hypot(0.0025, distance × 0.00017) m",
+            "midPad": "3 × hypot(radial sigma, distance × 0.15° in radians, position sigma, distance × yaw sigma). Radial sigma is 0.03 m below 1 m and 0.02 m otherwise."
+          },
+          "priority": "Check mapped cells, then measured veto before positive evidence on each touched fine square. A positive observation cannot clear a veto. The first reported failure need not be the only obstruction."
+        },
+        "support": {
+          "cellM": 0.1,
+          "floorAbsZM": 0.012,
+          "heightBands": 5,
+          "heightBandM": 0.24,
+          "layers": 6,
+          "mask": 63,
+          "requiredCellsPerLayer": 2,
+          "gates": "Require two distinct measured cells independently for the floor and each of five height bands. The same pair need not serve every layer. The ordinary and measured-corner tests stay unchanged. Missing coverage blocks a route."
+        },
+        "capsule": {
+          "baseRadiusM": 0.68,
+          "clearanceM": 0.15,
+          "fieldSupplementM": 0.065,
+          "beforeUncertaintyM": 0.83,
+          "extraPeerM": 0.05,
+          "nonzeroLegBrakeReachM": 0.48,
+          "standingBrakeReachM": 0,
+          "rollingSampleTravelM": 0.042,
+          "sectorBrakeM": 0.522,
+          "scope": "Apply the larger of clearance and field supplement, then localization uncertainty. Extend each nonzero directed segment by latency and braking travel. The sector proof separately includes one sample period. Cell-centre distance tests add that cell’s half diagonal and the numerical edge allowance. These are conservative bounds."
+        },
+        "distinctChecks": "Measured-cell refusal is a planning decision. Physical contact evidence uses separate modeled geometry sweeps through steering, translation and interrupted braking. Sampled protective fields cannot establish continuous full-height coverage.",
+        "pitchNote": "P4 discovery has 0.140625° pitch, about 110 mm normal spacing at 45 m. The inherited 220 mm comment describes twice this spacing. Pitch alone cannot prove free space."
+      },
+      "reciprocalDetour": {
+        "code": [
+          "src/planner/rover-route.ts:9-19",
+          "src/planner/rover-route.ts:20-67",
+          "src/planner/rover-route.ts:69-128",
+          "src/planner/rover.ts:177-192",
+          "src/planner/rover.ts:322-339",
+          "src/planner/rover.ts:352-369",
+          "src/planner/rover.ts:371-413",
+          "src/planner/rover.ts:415-440",
+          "src/planner/rover.ts:480-501",
+          "src/planner/rover.ts:509-541",
+          "src/planner/rover.ts:565-617",
+          "src/shared/fleet.ts:6-53",
+          "src/core/fleet-audit.ts:281-315"
+        ],
+        "onlyReciprocal": true,
+        "legLimit": 24,
+        "maxDirectLegM": 4.8,
+        "goalToleranceM": 2,
+        "ordinaryBearings": 8,
+        "gridM": 1.6,
+        "extraDepartureOffsets": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            -2,
+            1
+          ],
+          [
+            -2,
+            -1
+          ],
+          [
+            -1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        "extraOriginOnly": true,
+        "requiresEmptyFrontier": true,
+        "horizonExtraM": 9.6,
+        "visitedLimit": 192,
+        "stationProbeLimit": 256,
+        "fullProposalLimit": 16,
+        "driftLimitM": 0.043,
+        "headingLimitRad": 0.003,
+        "minimumPadM": 0.16,
+        "padSigmaFactor": 4,
+        "padConstantM": 0.02,
+        "perDistanceAllowanceM": 0.08,
+        "minimumProposedDepthExclusiveM": 21.282,
+        "priorViewSpacingM": 3.2,
+        "minimumStationMoveM": 0.25,
+        "detourCharge": "Reserve the existing exit plus two drives per proposed leg and the scan. The planner still budgets the peer’s full current sortie. This reserves capacity without adding elapsed seconds to the actual clock.",
+        "sequence": "Keep the first sortie and the order of measured peer goals. Try the reflected pose and offsets using straight segments and one bend. Only after those fail may a bounded detour seek an admissible station. At the origin alone try eight intermediate bearings if ordinary expansion queued no neighbor. The horizon is the smaller of 4.8 m times legs left and goal distance plus 9.6 m.",
+        "approval": "For a detour, test capacity, energy, leg count and projected drift over the entire proposal, its reversal and the previous trail. Check each proposed edge both ways and the existing retreat with max(0.16, 4 × projected sigma + 0.02) m padding. A fit or shortcut cannot be assumed. Revalidate held plans before dispatch.",
+        "exit": "After a detour exposure, retain the peer half-plane check and recheck drift on the remaining return chain. The exit still needs support, final settling and power. The 0.16 m proposal minimum is distinct from ordinary retreat padding. Never switch the separating plane in motion.",
+        "limits": "Search bounds can exhaust despite a possible route. An attempted station need not be visible or reachable. Commands and rejected fits remain chargeable according to the measured record."
+      }
+    },
+    "qualification": "Hard MID separation guard in this simulation. The 40 m value is a conservative study assumption for the receiver. Published target range does not establish a safe direct-beam distance. The manual warns of damage from opposed beams and overlapping fields. Receiver acceptance, other emitters and indirect paths remain unresolved."
+  },
+  "timing": {
+    "refs": [
+      "timing"
+    ],
+    "code": [
+      "src/core/overlap.ts:8-45",
+      "src/core/overlap.ts:48-62",
+      "src/shared/scan-mode.ts:5-26",
+      "src/core/rover-audit.ts:17-30",
+      "src/core/hybrid-clock.ts:13-16",
+      "src/sim/focus.ts:204-212",
+      "src/sim/optics-exposure.ts:18-36",
+      "src/sim/optics-exposure.ts:94-109",
+      "src/core/hybrid-session.ts:28-35",
+      "src/core/hybrid-session.ts:154-170",
+      "src/core/hybrid-session.ts:210-254",
+      "src/core/hybrid-session.ts:377-400",
+      "src/core/rover-session.ts:257-310",
+      "src/core/rover-session.ts:335-445",
+      "src/core/overlap-report.ts:51-127",
+      "src/core/overlap-report.ts:137-198",
+      "src/core/fleet-audit.ts:105-120",
+      "src/core/fleet-audit.ts:370-383",
+      "src/core/hybrid-files.ts:454-486",
+      "src/cli.ts:81-103",
+      "src/ui/scan.worker.ts:41-78",
+      "src/planner/rover.ts:71-124",
+      "src/planner/rover.ts:352-369",
+      "src/shared/rover.ts:10-51",
+      "src/planner/rover.ts:322-332",
+      "src/ui/rover-playback.ts:1-8",
+      "src/ui/rover-playback.ts:57-73",
+      "src/ui/registration-summary.ts:22-46",
+      "src/ui/hybrid.ts:362-364",
+      "src/ui/hybrid.ts:447-460",
+      "src/ui/hybrid.ts:490-496",
+      "src/ui/hybrid.ts:745-755",
+      "src/core/hybrid-audit.ts:129-133",
+      "src/core/hybrid-audit.ts:149-153",
+      "src/core/hybrid-audit.ts:279-283",
+      "src/core/hybrid-audit.ts:281-285",
+      "src/core/hybrid-files.ts:375-379",
+      "src/core/hybrid-files.ts:517-521",
+      "src/core/hybrid-files.ts:376-380",
+      "src/core/hybrid-files.ts:411-415",
+      "src/core/hybrid-session.ts:127-131",
+      "src/core/hybrid-session.ts:160-164",
+      "src/core/hybrid-session.ts:163-167",
+      "src/core/hybrid-session.ts:391-395",
+      "src/core/hybrid-session.ts:274-278",
+      "src/core/hybrid-session.ts:380-384",
+      "src/core/hybrid-session.ts:167-171",
+      "src/core/optics-audit.ts:32-36",
+      "src/core/optics-audit.ts:48-52",
+      "src/core/optics-audit.ts:79-83",
+      "src/core/optics-events.ts:31-35",
+      "src/core/optics-events.ts:32-36",
+      "src/core/optics-events.ts:41-45",
+      "src/core/optics-events.ts:47-51",
+      "src/core/optics-events.ts:72-76",
+      "src/core/overlap-report.ts:83-87",
+      "src/core/overlap-report.ts:86-90",
+      "src/core/overlap-report.ts:88-92",
+      "src/core/overlap-report.ts:87-91",
+      "src/core/overlap-report.ts:92-96",
+      "src/core/overlap-report.ts:93-97",
+      "src/core/overlap-report.ts:101-105",
+      "src/core/overlap-report.ts:105-109",
+      "src/core/overlap-report.ts:189-193",
+      "src/core/rover-audit.ts:161-172",
+      "src/sim/ranger.ts:19-36",
+      "src/core/hybrid-clock.ts:12-17",
+      "src/sim/traffic.ts:9-16",
+      "src/core/rover-session.ts:366-403",
+      "src/ui/delivery.ts:17-26",
+      "src/ui/delivery.ts:104-122",
+      "src/ui/delivery.ts:124-134",
+      "src/ui/registration-summary.ts:1-7",
+      "src/ui/hybrid.ts:12-15",
+      "src/core/overlap-report.ts:78-110",
+      "src/core/hybrid-files.ts:377-388"
+    ],
+    "model": {
+      "roofWidth": 4,
+      "stopCapPerRover": 10,
+      "linkMbps": 100,
+      "fileProxyMB": 171.18,
+      "fileProxyMP": 44,
+      "transfer": "One exclusive nonpreemptive link. Whole file seconds = native grid × (171.18 / 44) × 8 / 100000000. Decimal units. At a free boundary choose an already-ready rover file first, then roof. Within a class earliest release, then lower physical ID. Each file occupies its own head through delivery. The size proxy is one manual example, not a measured byte rate.",
+      "sequence": [
+        "Modeled empty phase. One survey, four concurrent background sweeps, complete transfers, four concurrent control sweeps and complete transfers. Their final delivery is occupiedStartS. The executable models the survey and empty phases on every invocation. Repeat time is a conditional subtraction for reuse, with no physical reuse validation.",
+        "After four discovery files, both planners receive the discovery evidence. Each uses its own ground observations. Both can exchange completed registered station histories after the first return. The score and hidden geometry have no routing role.",
+        "Release at final discovery delivery. Eligible roof precision sweeps start setup together. Rover work may overlap those sweeps. MID sensing and settles are serialized. Paired drives complete at the slower endpoint. With a parked scan both bases remain still. A pair of parked heads can expose together and waits through the later transfer. No rover movement or MID reads during that barrier.",
+        "The simulated first use starts at survey time zero and ends at the later of ground completion and final roof delivery. The ground interval includes its last file and any modeled return and settling. Tail waits carry standby power. Inspect contact records, refusals and final dock state separately. Capture storage follows producer order. Compare actual time fields, not array position."
+      ],
+      "fields": {
+        "survey": "log.survey.clock.totalS",
+        "mode": "log.stack, log.flight4.experiment, log.flight4.width, log.flight4.transferPolicy, log.flight4.sharedMbps",
+        "installation": "log.profile, log.seed, log.plannerSeed, log.mapSha256, log.objectSha256",
+        "commissioning": "log.flight4.commissioningS (empty roof phase after survey)",
+        "occupiedStart": "log.flight4.occupiedStartS",
+        "groundRelease": "log.flight4.releaseS",
+        "groundDuration": "log.flight4.roverS",
+        "lastRoofFile": "log.flight4.roofEndS",
+        "groundEnd": "log.flight4.roverEndS",
+        "tail": "log.flight4.tailWaitS",
+        "firstUse": "log.flight4.firstUseS = log.simulatedS",
+        "repeat": "log.flight4.repeatS = log.simulatedS - log.flight4.occupiedStartS",
+        "link": "log.flight4.transfers[], log.flight4.linkBusyS, log.flight4.peakFiles, log.flight4.peakBufferedMB",
+        "capture": "log.captures[].request.sensorId, captureId, phase, stage, divisor, quality, estimatedPose, windows, command.grid, tiles, optional registration and readout",
+        "captureTimes": "log.captures[].startS, setupS, acquisitionStartS, netS, endS, transferStartS, transferEndS",
+        "exposure": "log.flight4.overlap, log.flight4.roofExposure, log.flight4.traffic",
+        "power": "log.flight4.sensors[], log.rovers[].batteryWh and auxBatteryWh keyed by physical ID, log.rovers[].motion[]",
+        "motion": "log.rovers[].id, kind, command, estimate, startS, endS, optional driveEndS, safety, navigation, parked, captureId, registered and refusal",
+        "outcome": "log.status, log.collisions[], log.rovers[].collisions[], log.omittedReadoutShots, log.capacityDroppedReturns",
+        "artifacts": "log.plySha256 and log.sourceSha256. Separate receipt holds archiveSha256. log.revision is a layout label. Record the Git revision independently.",
+        "host": "log.computeS, log.postprocessS, separate receipt engineWallS and wallS. The CLI also reports saveS and reopenS. These are host measurements with different boundaries from simulated time.",
+        "capacity": "log.flight4.reciprocalCapacity when the reciprocal axis exists. Check pairedReadout, pointLimit, reservedRoofRays and each barrier’s startS, heads, baseRays, raysPerHead, retainedBefore, remainingStops and reservedAfter. A variable allowance is independent of transfer duration.",
+        "split": "Review log.flight4.split and log.flight4.fleet. Confirm reciprocal-only routing and no additional departures.",
+        "installationModel": "log.flight4.fleet.installation, including revision, idle and active draw, pack capacities, reserves and coldStartModeled.",
+        "release": "Reconstruct release from the latest of four occupied discovery transfer ends. Require log.flight4.releaseS to match and the first ground standby to end there. Occupancy follows the last control transfer. The first-use instant varies with the measured survey and scheduling.",
+        "discovery": "Require four matching background and discovery files, P4 log layout, native grid and shots, 4× quality, setup and net intervals, file size proxy and actual ordered transfer boundaries. Compare occupiedStartS and releaseS separately."
+      },
+      "derived": {
+        "emptyAfterSurveyS": 509.96208207127273,
+        "discoveryThroughLastFileS": 53.400593408,
+        "parkedPairFromSetupThroughBothFilesWithoutQueueS": 112.19837314327273,
+        "allDetailFilesCondition": "With all four roof detail heads, the final roof file cannot finish before release + 239 + four roof transfers. Early rover uploads may fit before roof detail is ready. A ready rover file that takes a later slot can delay roof completion. No claim about the achieved cycle.",
+        "singleParkedFromSetupThroughFileWithoutQueueS": 98.59918657163637,
+        "minimumRoofDeliveryWithAllFourDetailsSFromOccupiedStart": 509.96208207127273
+      },
+      "clockBoundaries": "Elapsed times overlap. Do not sum linkBusyS, active head durations and roverS. Count paired intervals once. Survey plus commissioningS gives occupiedStartS. Link totals span both empty and occupied files. Repeat excludes the survey and empty phases, cold start and real compute. No official time award follows.",
+      "primaryStopCapPerRover": 10,
+      "statusPolicy": {
+        "detectedWithRefusal": "Partial scan",
+        "priorities": [
+          "unsafe",
+          "empty PLY",
+          "partial PLY",
+          "ordinary PLY"
+        ],
+        "source": "For each rover retain the first explicit refusal, refusal command or failed registration. Use driveEndS if present, else endS. Sum retained points across that rover. Detection with warnings changes the UI label. The raw status and exposure count stay independent. Any collision remains unsafe."
+      },
+      "shutter": {
+        "newer": {
+          "backgroundAndDiscovery": {
+            "divisor": 16,
+            "quality": 4,
+            "netS": 40,
+            "cols": 2560,
+            "rows": 1067,
+            "grid": 2731520,
+            "pitchDeg": 0.140625,
+            "setupPlusNetS": 50,
+            "nativeMB": 10.626854400000001,
+            "transferS": 0.850148352,
+            "mirrorHz": 32.0,
+            "meanSamplesPerS": 68288.0,
+            "nominalSampleClockHz": 81920.0,
+            "heads": 4,
+            "isolatedBarrierS": 53.400593408,
+            "isolatedTransferEndOffsetsS": [
+              50.850148352,
+              51.700296704,
+              52.550445056,
+              53.400593408
+            ],
+            "shutterOpenOffsetS": 10,
+            "shutterCloseOffsetS": 50,
+            "localTurnDeg": -180,
+            "meanHousingRateDegPerS": -4.5,
+            "nominalMirrorPeriodS": 0.03125,
+            "cycleCount": 1280
+          },
+          "controlAndDetail": {
+            "divisor": 2,
+            "quality": 1,
+            "netS": 229,
+            "cols": 20480,
+            "rows": 8533,
+            "grid": 174755840,
+            "pitchDeg": 0.017578125,
+            "setupPlusNetS": 239,
+            "nativeMB": 679.8796520727274,
+            "transferS": 54.390372165818185,
+            "mirrorHz": 44.71615720524017,
+            "meanSamplesPerS": 763125.9388646288,
+            "nominalSampleClockHz": 915786.8995633188,
+            "heads": 4,
+            "isolatedBarrierS": 456.5614886632727,
+            "isolatedTransferEndOffsetsS": [
+              293.3903721658182,
+              347.78074433163636,
+              402.1711164974546,
+              456.5614886632727
+            ],
+            "shutterOpenOffsetS": 10,
+            "shutterCloseOffsetS": 239,
+            "localTurnDeg": -180,
+            "meanHousingRateDegPerS": -0.7860262008733624,
+            "nominalMirrorPeriodS": 0.02236328125,
+            "cycleCount": 10240
+          },
+          "parkedPair": {
+            "divisor": 4,
+            "quality": 1,
+            "netS": 75,
+            "cols": 10240,
+            "rows": 4267,
+            "grid": 43694080,
+            "pitchDeg": 0.03515625,
+            "setupPlusNetS": 85,
+            "nativeMB": 169.98983214545456,
+            "transferS": 13.599186571636364,
+            "mirrorHz": 68.26666666666667,
+            "meanSamplesPerS": 582587.7333333333,
+            "nominalSampleClockHz": 699050.6666666666,
+            "heads": 2,
+            "isolatedBarrierS": 112.19837314327273,
+            "isolatedTransferEndOffsetsS": [
+              98.59918657163637,
+              112.19837314327273
+            ],
+            "shutterOpenOffsetS": 10,
+            "shutterCloseOffsetS": 85,
+            "localTurnDeg": -180,
+            "meanHousingRateDegPerS": -2.4,
+            "nominalMirrorPeriodS": 0.0146484375,
+            "cycleCount": 5120
+          },
+          "boundariesAfterSurveyS": {
+            "backgroundStart": 0,
+            "controlStart": 53.400593408,
+            "occupiedStart": 509.96208207127273,
+            "occupiedShutterOpen": 519.9620820712728,
+            "occupiedShutterClose": 559.9620820712728,
+            "release": 563.3626754792728,
+            "earliestDetailOpen": 573.3626754792728,
+            "earliestDetailClose": 802.3626754792728
+          },
+          "lowerBoundAllFourDetailsAfterOccupancyS": 509.96208207127273,
+          "note": "Warm start. Setup is outside net laser time. Transfer offsets assume one uncontended 100 Mbit/s link in ascending head order. Four detail sweeps are conditional. A ready mobile file can delay detail delivery. Paired movement and uploads cannot overlap a parked exposure barrier."
+        },
+        "earlierComparison": {
+          "backgroundAndDiscovery": {
+            "divisor": 16,
+            "quality": 4,
+            "netS": 87,
+            "cols": 2560,
+            "rows": 1067,
+            "grid": 2731520,
+            "pitchDeg": 0.140625,
+            "setupPlusNetS": 97,
+            "nativeMB": 10.626854400000001,
+            "transferS": 0.850148352,
+            "mirrorHz": 14.71264367816092,
+            "meanSamplesPerS": 31396.7816091954,
+            "nominalSampleClockHz": 37664.36781609195,
+            "heads": 4,
+            "isolatedBarrierS": 100.400593408,
+            "isolatedTransferEndOffsetsS": [
+              97.850148352,
+              98.700296704,
+              99.550445056,
+              100.400593408
+            ],
+            "shutterOpenOffsetS": 10,
+            "shutterCloseOffsetS": 97,
+            "localTurnDeg": -180,
+            "meanHousingRateDegPerS": -2.0689655172413794,
+            "nominalMirrorPeriodS": 0.06796875,
+            "cycleCount": 1280
+          },
+          "controlAndDetail": {
+            "divisor": 2,
+            "quality": 1,
+            "netS": 275,
+            "cols": 20480,
+            "rows": 8533,
+            "grid": 174755840,
+            "pitchDeg": 0.017578125,
+            "setupPlusNetS": 285,
+            "nativeMB": 679.8796520727274,
+            "transferS": 54.390372165818185,
+            "mirrorHz": 37.236363636363635,
+            "meanSamplesPerS": 635475.7818181819,
+            "nominalSampleClockHz": 762600.7272727273,
+            "heads": 4,
+            "isolatedBarrierS": 502.5614886632727,
+            "isolatedTransferEndOffsetsS": [
+              339.3903721658182,
+              393.78074433163636,
+              448.1711164974546,
+              502.5614886632727
+            ],
+            "shutterOpenOffsetS": 10,
+            "shutterCloseOffsetS": 285,
+            "localTurnDeg": -180,
+            "meanHousingRateDegPerS": -0.6545454545454545,
+            "nominalMirrorPeriodS": 0.02685546875,
+            "cycleCount": 10240
+          },
+          "parkedPair": {
+            "divisor": 4,
+            "quality": 1,
+            "netS": 114,
+            "cols": 10240,
+            "rows": 4267,
+            "grid": 43694080,
+            "pitchDeg": 0.03515625,
+            "setupPlusNetS": 124,
+            "nativeMB": 169.98983214545456,
+            "transferS": 13.599186571636364,
+            "mirrorHz": 44.91228070175438,
+            "meanSamplesPerS": 383281.4035087719,
+            "nominalSampleClockHz": 459901.7543859649,
+            "heads": 2,
+            "isolatedBarrierS": 151.19837314327273,
+            "isolatedTransferEndOffsetsS": [
+              137.59918657163635,
+              151.19837314327273
+            ],
+            "shutterOpenOffsetS": 10,
+            "shutterCloseOffsetS": 124,
+            "localTurnDeg": -180,
+            "meanHousingRateDegPerS": -1.5789473684210527,
+            "nominalMirrorPeriodS": 0.022265625,
+            "cycleCount": 5120
+          },
+          "boundariesAfterSurveyS": {
+            "backgroundStart": 0,
+            "controlStart": 100.400593408,
+            "occupiedStart": 602.9620820712727,
+            "occupiedShutterOpen": 612.9620820712727,
+            "occupiedShutterClose": 699.9620820712727,
+            "release": 703.3626754792726,
+            "earliestDetailOpen": 713.3626754792726,
+            "earliestDetailClose": 988.3626754792726
+          },
+          "lowerBoundAllFourDetailsAfterOccupancyS": 602.9620820712727,
+          "note": "Warm start. Setup is outside net laser time. Transfer offsets assume one uncontended 100 Mbit/s link in ascending head order. Four detail sweeps are conditional. A ready mobile file can delay detail delivery. Paired movement and uploads cannot overlap a parked exposure barrier."
+        },
+        "selectedProfile": "newer",
+        "definition": "Acquisition begins after setup. The housing turns through minus 180 degrees during net time. Full grid periods include a blank arc. Columns are paired. The roof-only directional diagnostic does not establish interference immunity."
+      }
+    },
+    "unverified": [
+      "Cold start, stabilization, protocol overhead, host computation and setup beyond modeled allowances are excluded. Comparison assumes reusable calibration and background for repeat timing.",
+      "Concurrent S70s may include all six. Optical overlap diagnostics use active windows, and the directional screen covers roof pairs only. Housing proximity is a proxy. Actual synchronization, receiver sensitivity, optical isolation, reflections, roof-to-rover and other cross-illumination remain unresolved.",
+      "Synchrony assumes ready instruments, concurrent emission, link availability and sufficient per-head buffering. A roof-only directional diagnostic uses a 0.19 m housing proxy plus one beam radius. It cannot establish receiver compatibility or predict missing returns. File time is an estimate from full native grids."
+    ]
+  },
+  "closerStop": {
+    "refs": [
+      "s70",
+      "timing",
+      "midManual"
+    ],
+    "code": [
+      "config/focus-s70.ts:45-56",
+      "src/core/rover-audit.ts:26-30",
+      "src/shared/fleet.ts:8-24",
+      "src/sim/focus.ts:102-133",
+      "src/core/rover-session.ts:335-402"
+    ],
+    "kind": "Geometric illustration only. These ranges are sensor to surface, unrelated to inter-vehicle separation.",
+    "quarterModeExamples": [
+      {
+        "rangeM": 5,
+        "pitchMm": 3.0679615757712826,
+        "nominalFullBeamMm": 2.5969982672308425,
+        "oneAxisAngularSigmaMm": 0.4605729970540592
+      },
+      {
+        "rangeM": 10,
+        "pitchMm": 6.135923151542565,
+        "nominalFullBeamMm": 3.6734724716540343,
+        "oneAxisAngularSigmaMm": 0.9211459941081184
+      },
+      {
+        "rangeM": 20,
+        "pitchMm": 12.27184630308513,
+        "nominalFullBeamMm": 6.363521037916038,
+        "oneAxisAngularSigmaMm": 1.8422919882162367
+      }
+    ],
+    "assumptions": "Small-angle spacing near normal incidence away from zenith. Nominal full beam is root-sum-square of exit width and range × divergence. No incidence correction, bias, pose error or occlusion in this illustration. These are not 3 mm coverage estimates.",
+    "implications": "Shorter distance can reduce angular spacing and footprint. It can lose visibility, repeat a direction or consume travel and exit reserves. A 0.72 m upright origin and −60° lower limit miss about 0.416 m of level floor radially before chassis masking. Each allowed mobile exposure still costs 85 s of setup and net time plus its transfer and possible waits."
+  },
+  "sources": {
+    "s70": {
+      "url": "https://media.faro.com/-/media/Project/FARO/FARO/FARO/Resources/2021/01/15/22/34/Tech-Sheet-FARO-Focus-Laser-Scanners-ENG.pdf?rev=cb02264ffcbd4123b82a5c42f29b14be#page=2",
+      "where": "FARO Focus technical sheet, p. 2. S70 column, optics, power and conditional range."
+    },
+    "s70manual": {
+      "url": "https://echosurveying.com/docs/Faro_Focus_M70_S70_S150_S350_User_Manual.pdf#page=145",
+      "where": "Manufacturer manual, third-party copy, p. 145. S70 rates and beam specifications. Earlier timing profile excluded."
+    },
+    "timing": {
+      "url": "https://www.scribd.com/document/761894833/08M85E00-FARO-FOCUS-Laser-Scanner-August-2021",
+      "where": "Manufacturer manual 08M85E00, August 2021, third-party copy. Net cycles pp. 46–47, scan profile examples under Scan File Size. Verify installed firmware."
+    },
+    "inverted": {
+      "url": "https://knowledge.faro.com/Hardware/Focus/Focus/Inverted_-Upside-Down-_Mounting_Guidelines_for_the_Focus_Laser_Scanner",
+      "where": "FARO Focus S inversion and mounting cautions."
+    },
+    "mid": {
+      "url": "https://www.livoxtech.com/mid-360/specs",
+      "where": "Livox Mid-360 basic specifications and test conditions."
+    },
+    "midManual": {
+      "url": "https://terra-1-g.djicdn.com/851d20f7b9f64838a34cd02351370894/Livox/Livox_Mid-360_User_Manual_EN.pdf#page=10",
+      "where": "Livox manual p. 10, field-dependent target range and overlapping beams."
+    },
+    "sick": {
+      "url": "https://www.sick.com/media/pdf/6/46/946/dataSheet_MICS3-AAAZ55AZ1P01_1075843_en.pdf#page=2",
+      "where": "SICK data sheet pp. 2–3 for exact Core I/O 1075843."
+    },
+    "ranger": {
+      "url": "https://global.agilex.ai/products/ranger-mini-3-omnidirectional-field-robotics",
+      "where": "AgileX Ranger Mini 3.0 advertised speed and payload."
+    },
+    "rangerSpecs": {
+      "url": "https://www.agilex.ai/page/6908c1285e78cfa260412be9?mi=0&rn=RANGER+MINI+3.0",
+      "where": "AgileX mechanical and power parameters. Regional data and pinned geometry disagree."
+    },
+    "rangerUrdf": {
+      "url": "https://github.com/agilexrobotics/ugv_gazebo_sim/blob/49e93b4b936f33880f92102d9a1f0d8a8552efd5/ranger_mini/ranger_mini_v3/urdf/ranger_mini.xacro#L6-L14",
+      "where": "AgileX robotics model, pinned revision. Geometry reference only."
+    },
+    "leica": {
+      "url": "https://leica-geosystems.com/-/media/files/leicageosystems/products/datasheets/leica_nova_ts60_ds.pdf?hash=266F462EC744F05D093601AF900133D5&sc_lang=en-us#page=2",
+      "where": "Leica Nova TS60 p. 2, angle, prism range and single prism performance. Instrument accuracy is used as a model input. No allowances are guaranteed in the project installation."
+    },
+    "prism": {
+      "url": "https://shop.leica-geosystems.com/survey/accessory/geosystems/leica-gph1p-single-prism-precision-reflector/buy",
+      "where": "Reference prism product link from the frozen bill. The TS60 sheet supplies the ranging performance."
+    },
+    "river": {
+      "url": "https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=41757166403657",
+      "where": "EcoFlow RIVER 2 Pro rated output and capacity. Load budget from code."
+    },
+    "faroIndex": {
+      "url": "https://knowledge.faro.com/Hardware/Focus/Focus/Technical_Specification_Sheet_for_the_Focus_Laser_Scanner#FocusM_and_FocusS",
+      "where": "FARO legacy Focus S sheet index. Existing equipment reference S009."
+    },
+    "midDrawing": {
+      "url": "https://dl.djicdn.com/downloads/Livox/Mid-360/QSG/Livox_Mid-360_Quick_Start_Guide_multi.pdf#page=6",
+      "where": "Livox quick start guide, drawing on page 6. Existing equipment reference S039."
+    },
+    "earlierTiming": {
+      "url": "https://echosurveying.com/docs/Faro_Focus_M70_S70_S150_S350_User_Manual.pdf#page=52",
+      "where": "2018 manual pp. 52–53, earlier timing comparison only. Page references are taken from the local manual notes."
+    }
+  },
+  "provenance": {
+    "engineRevision": "dea184d972aaefa5f24d59ae53a2f56c4f346f89",
+    "engineTree": "c36d74c43c46fea2041c99d69cd9db66bbbc5ae4",
+    "packageCommit": null,
+    "runBound": false,
+    "finalBillBound": false,
+    "sourceSha256": {
+      "assets/products/ranger-details.ts": "218f9be2cb8fcfa5bd25126c3e17f7e8bcdbb578f0a70fa8a664a8b1dd3c439a",
+      "assets/products/ranger.ts": "19ee8afe891a3bb0db4d7d248967ecfc1d365c027f1d51c3c2f7d39fbf743d14",
+      "config/focus-s70.ts": "811ece9e16377aecc10546662bbf8d60c0af2671a433f7b299f7a297c001b258",
+      "config/hybrid.ts": "e373897730574f33ccd40c437f84e9b01bd8329d3b683c38fc0f3f8bf5b99428",
+      "config/mobile-rig.json": "075bc358a9b564f1ffde7d42248a9463e4beb4b6be153528ec826919803f4821",
+      "config/ranger.ts": "df51e35c3d837299813705c26e868bb1e06f1ac8348e5383e68553f37a4d7279",
+      "index.html": "7cea923c0a7df2678d0341badd4f0ed70c6219ee99fcf167508494c69caae375",
+      "package.json": "7fef396922f1e7a2ca65f1b57f4efc4ca03a34230982305af5353de74a49420f",
+      "scripts/prepare-map.mjs": "beaf25a6bf1f3cf4f2e3f8b5e3db3622a8b0f03a51cb6a7955753d4619aad3af",
+      "src/cli-options.ts": "b24979249888bb525d6174d15b82ef585b85b526d261f37f7c0a24c01f770b82",
+      "src/cli.ts": "19021cd2ccf451b06cbccff0640add30aec5711b4dab85de4b83547444414842",
+      "src/core/contact-record.ts": "024c0112c3b0b0b8f60fd2af91ef2c8622f08735f4074a782e8d67db9635c410",
+      "src/core/discovery-release.test.ts": "9210fdc73ebe3861656a0004d4601976187f6cb9995081f65e2a1ebce11f47dc",
+      "src/core/fleet-audit.ts": "d4284448c76f34fb86d734dce875f4f29c9a852e26e38a8712739a91012f8f13",
+      "src/core/flight-three.test.ts": "28531f31769a2494f2c93e27624e46d4fa7131a91f698a2cda43b51e1db6b500",
+      "src/core/fullpass-route.test.ts": "3a6025a75c313a4f74477e3869c1694cd5e97344ece48ca7c02e8a96fd8fffe7",
+      "src/core/fullpass.test.ts": "caac76fd9b024f257721d3f0163b550cc4efdf575bf079ef90ac1fa7d9d42be3",
+      "src/core/hybrid-audit.test.ts": "cbb77446db1da419567c519387ae11477bc147f9c0b74350e8987c11273790c1",
+      "src/core/hybrid-audit.ts": "6e7f96ffaa5dea80d62cdbd0d58009bdc87f4547fc8829fc853636bd7a3dd1f3",
+      "src/core/hybrid-clock.ts": "07930595c55a4109aa753c8779966b114c2d81e89adfeeac0fbe8ee327b5353d",
+      "src/core/hybrid-files.ts": "d7e37c0794ed037c0f294c0cafd84197d431bf641821a76fb8b0a7e66cd269a8",
+      "src/core/hybrid-session.ts": "3b29b92c6c96352441b1773a9ca1ac2f7b57b4dd5e7202ccd189683b2534c74e",
+      "src/core/optics-audit.test.ts": "c9e3f7861b41e7fc5143c84a95d01f4d3a2822477ef80aae7cb7227aa13b686d",
+      "src/core/optics-audit.ts": "3573ffada60510de0688546280e36ebc627d2efef2f840d547b7043af8da0678",
+      "src/core/optics-events.test.ts": "7391fdea44a3437b763250232d5eec01bc3c34fa9dd25eeaba26f94f3aa59e0e",
+      "src/core/optics-events.ts": "8f287aa25ac8268dd677e8e6d60dda387f684f5ad5652c2fabd45784deb78ffe",
+      "src/core/overlap-audit.test.ts": "2ada664d46f9a479cee04e55239308c03c5cd88daf407fa363d010c447f69b0f",
+      "src/core/overlap-policy.test.ts": "d2aba18bcc81600c4a721bae75ee2b3e777152252a44b3a63de15735985c58b5",
+      "src/core/overlap-report.ts": "bb4009ac56d0071ee215c79ba0e8af97a675fdfbfaed768562a0be09247d7f53",
+      "src/core/overlap.ts": "f3ff57449bf5005da53ffba7416dbecd09b60b1ae2f8d9c9847cc80c7c995637",
+      "src/core/paired-bill.test.ts": "04cc7bea353dcaad64a060f72666e72a853dcb4b5bf2d307e8c71ad26e9284b7",
+      "src/core/paired-readout.test.ts": "49b920593d1237588a83e3f2f09124c6fc78ff4ba8c7a611c87238d6f5be7423",
+      "src/core/parallel-audit.ts": "14c11dcd597460512c11acc4e0fe7671216e07cca2261fb9c99ff48b74f470c5",
+      "src/core/parallel-schedule.test.ts": "dffa480cb1198101e0fbcb4ae594e2c1e8a13395dcbc5df4b5bebcbd602ad0d8",
+      "src/core/parallel-schedule.ts": "c36180be7ae7dcc2a025de4b96f6e859333956c635beecfd4ef6968095b485d4",
+      "src/core/rover-audit.ts": "d927d09525ceb559b8e25044175a9a280bd3ca2b89a47f6d3e91fac48b073d1e",
+      "src/core/rover-integration.test.ts": "808de99d53f3773dbb690f100a243d75e503439c54c00fae705363dbf502cdb3",
+      "src/core/rover-readout.test.ts": "cc586a92a821e0e9b0b24b158eb0b800cfaae2166cc64d16448a6f0e25d11f31",
+      "src/core/rover-session.ts": "0b22a8a7e540d72a09e6e94061ad27cc8ce10af1b65858faf5b021c51c47e0db",
+      "src/core/underbody-audit.ts": "e9cfa30f834e546ec13e427cd5fec68a167d16a007c16af7617e0b1d2bed10d7",
+      "src/planner/background.ts": "a757df6ef391794fab31850fd3290376c34024bbb45047f4d8e0e5db2ba6d601",
+      "src/planner/control.ts": "58928b2548e5d7aabd0a8b6a656103c6b2ada8be64a3ea4b4ea299e7cf9ae41b",
+      "src/planner/hybrid.test.ts": "8649f7ab278cc0454b35fae22fbf1182030d4d835898b7d776ae4e0682179192",
+      "src/planner/hybrid.ts": "f6c183e8334e8143e4a75502d4cb59605cb842553c9ed45bc881ebc6b392f015",
+      "src/planner/occupied-grid.test.ts": "e65cc4754aeed30cfc3f1b54de52c9749ea5329f9fc5aacb4068a3da8114e76f",
+      "src/planner/peer-export.test.ts": "000b09a9f14df9402597c7ed0d19eff5701b179fbd8bf3b0f32e4312ba903b05",
+      "src/planner/ray-support.test.ts": "3479bab3e36084628648d623897c5d58c0b4b4faf2f366f479f07ed2bf381c19",
+      "src/planner/registration.ts": "8aaa16d9b4559aeec0d799fe7e158abadf9164b8c8677234a62f6ce8ab46cedf",
+      "src/planner/rover-detour.test.ts": "f0a77c600cac67a11b93465186222eac9a1d5a217c949a154242184f3ea8637b",
+      "src/planner/rover-evidence.ts": "3b9f0ef3c79b52f8ace9e1cafb246eaeed4a449f48886ec1656084b6b90aa77b",
+      "src/planner/rover-hints.test.ts": "151cf09c90a11b2eeb7da42a7f45fb60eae3fa439880addc742a93bec853661c",
+      "src/planner/rover-optics.test.ts": "ed8028c8d0d3c4ecbdff6f48d426ecea107a22167852b3a22caf1839c0c82728",
+      "src/planner/rover-route.ts": "f12d86bc26b4c910d1f469b0e842cf5f85d53a2eb83f7f8e6784f15576847e56",
+      "src/planner/rover-scan.ts": "6a15898531c2dc6e5385a598d4281a966444b8b0396999dec9522c66a0f7b0c5",
+      "src/planner/rover-split.test.ts": "d3d9c3d84fe05fdc52134156d4623478bcfa3f0d34030c2ae8394045a9e90e3c",
+      "src/planner/rover-split.ts": "9c75bd9de88c6cf30d747509b184f71d51a74fd7dd1e01c89de2553eb77a4fbc",
+      "src/planner/rover.test.ts": "3434e0e3d6bfb04b4874415150ed140cdc1005879ef3daef8b3fd0c903e0aa15",
+      "src/planner/rover.ts": "63a7942232982ddb429e6de4aad64c0976ceeb7766c37e6ebdff840608d0fbe6",
+      "src/planner/underbody-energy.test.ts": "9e4a5c160f7586b7275ae5f31aa0cbf2eec09af15465d2f5fbed37f42aed2940",
+      "src/planner/underbody.test.ts": "2c39fa72088cb032cda171cbb07bad35c3ffa252947c47e4000fbaa9243e413e",
+      "src/planner/underbody.ts": "a20b5130c00dc1f6d1251d89537208cf7700ca744fe47f00db0f089175e2a1f1",
+      "src/shared/dock-line.test.ts": "edaceb653efb74ac48d16f8956d367261ddaab672ed253f8a2fb4dbb032ffb9c",
+      "src/shared/fleet.ts": "55029201194ca4ed40f5a858bfeb2f6f3ac36aaf9080e55d092616cd29926beb",
+      "src/shared/hybrid.ts": "7dc82dc1f4ef30fb6c285fd29793e008e0ecd92447257a140899a1beeaae13e8",
+      "src/shared/ranger-fitment.ts": "0a258cb7db4217c0a0914f7c235161466d2d5015446fead9d16b5245a8322a4f",
+      "src/shared/ranger-geometry.ts": "a3cbaa0bffd52fdf524ee2a8773e5605cd82e024b54850e8188f6374ce8b2c55",
+      "src/shared/rover.ts": "0cf81398cc8b754a24b6c059cf1e55216a46c928bd376104fe5367722bdeeb91",
+      "src/shared/scan-mode.ts": "82fc3ec010fe695b393edeae542fd2aea0b3d4303bcadf43a4dc3110576f5a1f",
+      "src/shared/underbody.ts": "fb15c749b3aa1cd7e72b2049c727ea5e8d8d5868e6cc9ebfae2c1a1b6d1a9e8c",
+      "src/sim/control-survey.ts": "36fef613ae55ce0f8fe3e7ebdf61926451f048391c493a645c2eb7d0d090e535",
+      "src/sim/focus-seat.ts": "d18f6d5f7e322ebae285652f726a5c1b3437b8db72521aa464b2a815fd0ef5a6",
+      "src/sim/focus.test.ts": "ad2a54e9ee6e16146395fed42edd281dd83d62185e6d02316d146a19f51531f0",
+      "src/sim/focus.ts": "832aeeb24b74919b0a60831b05068c8ac70966ba4c40d8d590ece4f4c588396c",
+      "src/sim/mobile-sensors.ts": "6abd25415701cf6f117008d9d5b1eff0121f89b13c7089ef78d3b0316a2b8789",
+      "src/sim/optics-exposure.test.ts": "52dabc045d0103ee07db39e24e5623610884060bd9af4c620dec039c3914e6a9",
+      "src/sim/optics-exposure.ts": "4333f328e68cbdcfddfd866dbc597da764263de7293bd19dea5f219ac1ebc053",
+      "src/sim/ranger-contact.ts": "1c34e00e94a6e2acabc8c7e27884ae46d7c8f4702673c6bb60396312aaf93786",
+      "src/sim/ranger-fitment.test.ts": "e4df179a5e9d40e3f436749fa2ff912a6df2c193cd7183606a49f85526ee37a9",
+      "src/sim/ranger-motion.ts": "7ae76a6f28bbaa264291a2e4fbdd0df65e6b30d4b11d6e28e0c6f9f749368a38",
+      "src/sim/ranger-nav.ts": "7960ceacf3716ca14ae836595f7142571063ca93092e29af86ec8373b342e345",
+      "src/sim/ranger.test.ts": "7dfad67ae5cc8958e9f3f68efb97a9c1b985f1b36c7f474c9e4445344b927285",
+      "src/sim/ranger.ts": "9eab8caf978499a7d81833d02217a84067722ede08f005139bf2f263f13ba1e4",
+      "src/sim/traffic.ts": "e8af1c56c8cb80c9af31f75d8f004d4f926b33438551b6e1f1e59a9057a67d2c",
+      "src/ui/delivery.ts": "f419c04cd93d3b9c80775625699735fac8b1de1efd63b063c26e0e1023d67207",
+      "src/ui/hybrid-layout.ts": "9088750888647a94d0136ab8eea4062b5981b67cfffacc4ab440540717aa3e66",
+      "src/ui/hybrid.ts": "aa087fe40881afa91f4783025d418b0eaec0d4613af83a03b2fa358bbe18062f",
+      "src/ui/ranger-appearance.test.ts": "c9f1c9d90f57997a6e32d795fbb95f0c0d30bbfb950045c27425589ff9d92a53",
+      "src/ui/registration-summary.test.ts": "443fab6339e0911630f6641287f2a272f25e7a83429f686deb71207c87db8abc",
+      "src/ui/registration-summary.ts": "57d0113acf4b3122c03027ccd19ad070e5bc8bf0c9fd3cfc9dc384cb882a3701",
+      "src/ui/route.ts": "e4eadcb7c18af010b99ea5dfeaccf5673d50df6691911baa0c5c65c5e8645905",
+      "src/ui/rover-display.test.ts": "9016fd3b7ed8c62bc2a3fb05ffe7f9af4b678b7fcb8a415b67642044fa9e5417",
+      "src/ui/rover-display.ts": "da669de6a6b2679d655f612c534ec6d365b456976bba2d5b97459ccd6f55594c",
+      "src/ui/rover-finish.ts": "f1708406d931f0737194be73353bb27dbe44a45b3dca449a8f891d5be2b3af08",
+      "src/ui/rover-oem.test.ts": "490f0af7f2b16bf5330c41fbd41e49b3fb67ff6b75d562528c6fcaae28f1be43",
+      "src/ui/rover-oem.ts": "93a8a246af44f8b1520afd3b9f8599c1c9055f524d7985293a805e79d046f848",
+      "src/ui/rover-playback.test.ts": "25a93aef6741ac96979b1d6169819a792142632fceb436f4a76224b70028401f",
+      "src/ui/rover-playback.ts": "d3477d880c2b05a95d7a44a7c25d105668dad2ec06b61ae4856b146563c1e5cd",
+      "src/ui/scan.worker.ts": "8bf9eeb35f92c9c5ebe15380727dbfc56e983ad389e92b59e30dbabd569c996b"
+    },
+    "policyDonor": null,
+    "baseEngineeringEngine": "dea184d972aaefa5f24d59ae53a2f56c4f346f89",
+    "binding": "engineRevision, engineTree, sourceSha256, packageCommit and binding flags describe the original engine snapshot. This public release has its own commit. The release adds reviewer links to index.html and a replay build to package.json. See releaseBill for the exact accompanying documents and review/README.md for separate run evidence.",
+    "releaseFileSha256": {
+      "index.html": "f36dbe293f82e1d8835a756028f157ef095890c7012828ed2907141017e6f2ca",
+      "package.json": "1c4d9b5284eec526f625313b3e22db7b594d6f839d8d3a17e48e620da60b32dd"
+    }
+  },
+  "limits": {
+    "status": "Source-bound simulation assumptions. Independent evidence required for each run.",
+    "P06": "The modeled rover carries one closed enclosure. Hinges, service motion, load and installed fit remain unverified.",
+    "P02": "The 90 W source is shared. P01 includes two separate mobile GST360 adapters per rover and one shared unit. Cold inrush, voltage, harness, branch protection and thermal limits are unresolved.",
+    "MID": "The revised assembly includes two illustrative cable routes and bounded service volumes. No measured immunity or loaded stopping claim.",
+    "verification": "No installed quote, route, scoring, signed result or physical commissioning follows from source checks."
+  },
+  "otherSelections": {
+    "appliesTo": "Non-overlap configurations only. Preserve the independent defaults.",
+    "backgroundAndDiscovery": {
+      "divisor": 32,
+      "quality": 4,
+      "cols": 1280,
+      "rows": 533,
+      "grid": 682240,
+      "newerNetS": 28,
+      "earlierNetS": 67
+    }
+  }
+}

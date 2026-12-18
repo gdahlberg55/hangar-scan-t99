@@ -1,0 +1,35 @@
+{
+  "name": "hangar-scan",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "prepare:map": "node scripts/prepare-map.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run check && npm run package",
+    "package": "vite build && vite build --config scripts/replay.config.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "demo": "node scripts/demo.mjs",
+    "scan": "tsx src/cli.ts",
+    "test:browser": "node scripts/check-browser.mjs",
+    "test:engine": "node --import tsx --test tests/integration/scan.e2e.ts"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "three-mesh-bvh": "0.9.18"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1",
+    "@types/node": "22.20.8",
+    "@types/three": "0.180.0",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.0.18"
+  }
+}

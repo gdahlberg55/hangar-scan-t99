@@ -1,0 +1,126 @@
+/* Fixed survey controls use the same palette and focus treatment as the console. */
+button.primary {transition:none}
+.pin:after {left:calc(50% - 5px + var(--anchor-x,0px))}
+.summary,.rig {padding:15px 18px}
+.summary dl {margin:12px 0;row-gap:5px}
+#setup,#targetList,#proof {display:flex;gap:8px;align-items:end}
+#setup {margin-top:10px}
+#setup label,#targetList label {flex:1;color:var(--muted);font-size:.9rem;min-width:0}
+#setup select,#targetList select {display:block;width:100%;padding:0 8px;color:var(--text);margin-top:4px}
+#empty,#details summary {background:none;border:0;color:var(--aqua);padding:6px 0;font-size:.93rem}
+#empty:hover,#details summary:hover {text-decoration:underline;text-underline-offset:3px}
+#details {margin-top:6px}
+#details summary {cursor:pointer}
+#details p:not(:empty),#targetList {margin-top:10px}
+#details p {line-height:1.48}
+#configuration {margin-top:8px}
+#phase {text-align:right}
+#hint {min-height:2.8em;overflow-wrap:anywhere}
+#cancel {border-color:#be878c;color:#ffc7cc}
+#legend {flex-wrap:wrap;row-gap:5px;right:12px}
+#legend .control:before,#legend .check:before {border:0;width:7px;height:7px;background:#ffcb6e;border-radius:50%}
+#legend .check:before {background:#f5a3ff;width:9px;height:9px}
+#optics {max-width:calc(100% - 36px)}
+#impact {bottom:110px}
+#exitReview {top:62px}
+#stations {margin-block:6px}
+#stations button {min-height:31px;grid-template-columns:25px minmax(0,1fr) auto 60px}
+#stations .state {text-align:right}
+#stationHint {min-height:1.5em}
+#returnTools {display:flex;gap:6px;margin-block:8px}
+#returnCapture {min-width:0;flex:1;padding-inline:6px}
+#freezeReturn {padding-inline:9px;color:var(--aqua);white-space:nowrap}
+@media (max-width:800px) {#returnTools>* {min-height:42px}}
+#roverResults {color:var(--text);font-size:.92rem}
+.exports {display:grid;gap:6px;padding:10px 18px}
+.exports:has(#ply:disabled) {display:none}
+.rig {padding-block:10px}
+#stations button:focus-visible {position:relative;z-index:1}
+#proof button {flex:1;white-space:nowrap;font-size:.93rem;padding-inline:6px}
+.exports small {margin:0;text-align:center}
+#ply {min-height:40px}
+#events button {display:block;line-height:1.5;padding:9px 12px;overflow-wrap:anywhere}
+#events button.refused {color:var(--focus)}
+#events button.alarm {border-color:#ab6f79}
+#logInfo {color:var(--text)}
+#frame {min-width:150px}
+#replaySurvey {padding-inline:8px;color:var(--aqua)}
+#surveyPanel {display:grid;gap:8px;padding:10px 18px;border-bottom:0}
+#surveyPanel p {line-height:1.42}
+#surveyPanel .line {gap:6px}
+#surveyPanel button {flex:auto;padding-inline:6px}
+#surveyReading {color:var(--text)}
+#floorWarning {color:#ffcb80}
+@media (min-width:801px) {
+  h1 {font-size:1.48rem}
+  main {grid-template-columns:minmax(0,1fr) clamp(344px,25vw,400px)}
+  #settings {right:calc(clamp(344px,25vw,400px) + 18px)}
+  aside {scroll-padding-bottom:130px}
+  .summary dl {row-gap:3px}
+  .rig {padding-block:6px}
+  #hint {margin-top:5px}
+  .summary {padding-top:13px;padding-bottom:7px}
+  #details {margin-top:3px}
+  .exports {padding-block:8px}
+}
+@media (max-width:1060px) {
+  .transport {gap:8px;position:relative;padding:28px 12px 8px}
+  #interval,#frame {position:absolute;top:7px;font-size:.87rem;white-space:nowrap;max-width:none;min-width:0}
+  #interval {left:12px}
+  #frame {right:12px}
+  #legend {column-gap:10px}
+}
+@media (max-width:800px), (max-width:1000px) and (max-height:510px) {
+  main {grid-template-columns:100%;grid-template-rows:clamp(335px,49dvh,570px) auto auto}
+  #settings {right:12px}
+  #setup select,#empty,#targetList select,#locate,#cancel,#details summary,#stations button,#ply,#proof button {min-height:42px}
+  #stations button {min-height:44px}
+  .summary,.rig,.exports {padding-inline:16px}
+  .summary {padding-top:14px}
+  .exports:has(#ply:enabled) {padding:12px 16px 0}
+  .exports {padding-bottom:14px}
+  .transport {padding-inline:10px;gap:6px}
+  #frame,#interval {font-size:.81rem}
+  #hint {min-height:0}
+  #optics {bottom:56px;left:10px}
+  #impact {bottom:91px;font-size:.88rem}
+  #settings label {min-height:44px}
+  #surveyPanel {order:-1;padding:14px 16px 0}
+  #surveyPanel button,#surveySite,#replaySurvey {min-height:42px}
+}
+@media (max-width:420px) {
+  #tools button {padding-inline:7px}
+  #legend {font-size:.8rem;gap:7px}
+  #legend span {gap:4px}
+  #legend .solid:before,#legend .dash:before {width:10px}
+  #privacy {white-space:nowrap}
+  header:has(#cancel:not([hidden])) #choose {display:none}
+  #cancel {margin-left:auto;min-width:84px}
+}
+@media (max-width:360px) {
+  #surveyPanel button,#replaySurvey,#log {font-size:.92rem;padding-inline:6px}
+  .summary .line {gap:5px}
+  .transport {padding-inline:7px;gap:5px}
+  #tools {left:9px;right:9px}
+  #tools button {padding-inline:6px}
+  #stations button {font-size:.92rem;gap:3px}
+  #proof button {padding-inline:4px;font-size:.87rem}
+  #legend {font-size:.77rem;gap:5px}
+  #speed {width:67px}
+  #frame {max-width:56%;overflow:hidden;text-overflow:ellipsis}
+  #interval {max-width:37%;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-height:510px) and (min-width:571px) and (max-width:1000px) {
+  main {grid-template-rows:max(238px,calc(100dvh - 140px)) auto auto}
+  #legend {flex-direction:row;gap:10px}
+  #optics {bottom:30px;max-width:80%}
+  #settings {inset:54px 12px auto auto}
+}
+
+/* Reserve the lower caption area for a contact alert on short screens.
+   An alert over the rig can otherwise intercept the S6 pin. */
+@media (max-width:800px), (max-height:510px) {
+  #impact {bottom:6px;left:10px;right:10px;min-height:42px;padding:5px 8px}
+  #viewport:has(#impact:not([hidden])) :is(#scale,#legend) {display:none}
+  #viewport:has(#impact:not([hidden])) #optics {bottom:68px}
+}

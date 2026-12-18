@@ -1,0 +1,6 @@
+numpy==2.3.5
+scipy==1.16.3
+rtree==1.4.1
+trimesh==4.12.2
+pytest==9.0.2
+point-cloud-utils==0.34.0

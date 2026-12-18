@@ -1,0 +1,15 @@
+# Give the static host and clean Windows/Linux builds identical text bytes.
+*.html text eol=lf
+*.css text eol=lf
+*.ts text eol=lf
+*.mjs text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.pdf binary
+*.stl binary
+*.ply binary
+*.glb binary
+*.bin binary
+*.js text eol=lf

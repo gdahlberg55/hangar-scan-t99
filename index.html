@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#131c25">
+  <title>Hangar Scan · 3D survey console</title>
+  <link rel="icon" href="data:,">
+  <link rel="license" type="text/plain" href="./licenses.txt">
+  <meta name="description" content="Run an autonomous hangar survey in your browser, inspect measured points and download a PLY and a run log.">
+  <link rel="stylesheet" href="/src/ui/style.css">
+  <style>
+    .review-links {display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:6px 0 12px}
+    .review-links a {font-size:1rem;color:var(--aqua);text-underline-offset:3px;line-height:1.6}
+    .review-links .replay-link {display:block;width:100%;border:1px solid #446c70;background:#183b3d;color:#baf7ea;
+      padding:7px 10px;border-radius:6px;text-align:center;font-weight:600;text-decoration:none}
+    .review-links .replay-link:hover {background:#28504c}
+    .review-links a:focus-visible {outline:2px solid #ffcb80;outline-offset:2px}
+  </style>
+</head>
+<body>
+<header>
+  <svg class="brand" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 31V12L20 3l17 9v19l-17 7zM10 27V16l10-5 10 5v11l-10 4zM20 21v10m-10-15 10 5 10-5"/></svg>
+  <h1>Hangar Scan</h1><span class="subtitle" id="layout"></span>
+  <div class="source"><span id="file"></span><span id="privacy">STL stays on this device</span></div>
+  <button id="cancel" hidden>Cancel</button>
+  <input type="file" accept=".stl" hidden id="object">
+  <button id="choose" class="primary" disabled><svg viewBox="0 0 24 24"><path d="M3 19h16l3-11H7L3 19V5h7l2 3"/></svg><span>Open STL</span></button>
+</header>
+<main>
+  <section id="viewport" aria-label="Interactive hangar">
+    <div id="scene"></div>
+    <div id="tools">
+      <div class="views">
+        <button id="viewMenu" popovertarget="cameraViews" aria-label="Camera views" hidden><span id="viewName">Views</span><span aria-hidden="true">▾</span></button>
+        <div id="cameraViews" class="group" role="group" aria-label="Camera position">
+          <button id="home" title="High corner view inside the hangar" aria-pressed="true">Overview</button>
+          <button id="follow" title="Track the selected rover and orbit around it" aria-pressed="false">Follow</button>
+          <select id="followRover" aria-label="Rover to follow"><option value="6">S6</option><option value="7">S7</option></select>
+          <button id="execution" title="Follow active survey, rover and scanner tasks during playback" aria-pressed="false">Follow execution</button>
+          <button id="walk" title="Drag to look. Move with WASD, arrow keys or the on-screen arrows. Esc exits." aria-pressed="false">Walkaround</button>
+          <button id="top" title="Look down from below the roof" aria-pressed="false">Top</button>
+          <button id="fit" aria-label="Fit object" title="Fit the object in the view" aria-pressed="false" disabled>Fit<span> object</span></button>
+          <button id="resetView" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg></button>
+        </div>
+        <button id="inspect" title="Show the measured point preview without the source mesh" hidden>View points</button>
+      </div>
+      <button id="layers" aria-label="Layers" title="Layers" popovertarget="settings"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Layers</span></button>
+      <div popover id="settings">
+        <label>Hangar<select id="mapMode" aria-describedby="roomStatus"><option value="detailed" selected>Detailed</option><option value="cut">Cutaway</option><option value="wire">Wireframe</option><option value="off">Hidden</option></select></label>
+        <small id="roomStatus" role="status" hidden></small>
+        <label><input type="checkbox" id="mesh" checked>Object mesh</label>
+        <label><input type="checkbox" id="cloud" checked>Measured points</label>
+        <label><input type="checkbox" id="paths" checked>Scan paths &amp; field of view</label>
+        <label><input type="checkbox" id="names" checked>Station labels</label>
+        <label><input type="checkbox" id="grid" checked>5 m grid</label>
+        <label><input type="checkbox" id="targets">Survey targets</label>
+        <small>Amber marks 40 controls. Magenta marks 8 independent checks. Anchors and targets use nominal coordinates. Heads show simulated installed poses.</small>
+        <small>Cyan rays show fixed S70 returns. Colors illustrate infrared light. Each sampled ray fades at its measured hit. Gaps are normal. Head and mirror motion are modeled. Try 0.01×.</small>
+        <small id="roverLayers" hidden>On the floor, amber dashes show the current drive target. Blue traces the simulated route. Rover S70s measure only while parked.</small>
+        <small>Display layers never change the full measured PLY.</small>
+      </div>
+    </div>
+    <div id="walkPad" role="group" aria-label="Walk around the hangar" hidden>
+      <button data-move="forward" aria-label="Move forward">↑</button>
+      <button data-move="left" aria-label="Move left">←</button>
+      <button data-move="back" aria-label="Move backward">↓</button>
+      <button data-move="right" aria-label="Move right">→</button>
+    </div>
+    <div id="dropTarget" hidden>Drop one STL to start scanning</div>
+    <div id="notice" role="alert" hidden></div>
+    <button id="impact" hidden></button>
+    <button id="followWait" hidden></button>
+    <button id="exitReview" hidden>Exit contact view</button>
+    <div id="optics" hidden></div>
+    <div id="legend"><span class="control" hidden>40 controls</span><span class="check" hidden>8 checks</span><span class="dash" hidden>Plan</span><span class="solid" hidden>Command</span><span class="dots" hidden>Preview by height</span></div>
+    <div id="help">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
+    <div id="scale">5 m grid · Z up</div>
+  </section>
+  <section class="transport" aria-label="Playback">
+    <button id="play" disabled aria-label="Play" title="Play"><svg viewBox="0 0 24 24"><path id="symbol" d="M6 4v16l13-8z"/></svg></button>
+    <div class="time"><span>Playback</span><output id="clock" aria-live="off">00:00.0</output></div>
+    <div class="buffer"><span id="interval">No captures yet</span>
+    <input id="seek" type="range" step="any" min="0" max="0" value="0" aria-label="Playback time" aria-describedby="interval" disabled></div>
+    <select id="speed" aria-label="Playback speed"><option value="0.01">0.01×</option><option value="1">1×</option><option value="2">2×</option><option value="8">8×</option><option value="32">32×</option><option value="128" selected>128×</option></select>
+    <button id="end" disabled title="Fast-forward to latest capture" aria-label="Fast-forward to latest capture"><svg viewBox="0 0 24 24"><path d="M2 5v14l9-7zM11 5v14l9-7zM22 5v14"/></svg></button>
+    <span id="frame">Ready</span>
+  </section>
+  <aside aria-label="Survey details">
+    <section class="summary">
+      <div class="line"><h2>Acquisition</h2><span id="phase" role="status">Loading map</span></div>
+      <p id="hint">Loading the hangar map…</p>
+      <nav aria-label="Examples and documentation" class="review-links">
+        <a class="replay-link" href="./replay.html" target="_blank" rel="noopener">Watch the 787 replay</a>
+        <a href="./Hangar-Scan-BOM.pdf" target="_blank" rel="noopener">Equipment PDF</a>
+        <a href="./sensor-config.json" target="_blank" rel="noopener">Sensors</a>
+        <a href="https://github.com/gdahlberg55/hangar-scan-t99" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <button id="modeSwitch" hidden type="button">Open 4 + 2 overlap</button>
+      <div id="setup">
+        <label>Timing<select id="profile"><option value="newer">Newer</option><option value="earlier">Earlier</option></select></label>
+        <label>Seed<select id="seed"><option>257103</option><option>257104</option></select></label>
+      </div>
+      <button id="empty" disabled>Run empty room</button>
+      <p id="configuration" hidden></p>
+      <small id="storageAdvice" role="status" hidden></small>
+      <dl>
+        <dt id="durationLabel">Modeled total</dt><dd id="duration">—</dd>
+        <dt>TS60 survey</dt><dd id="survey">—</dd>
+        <dt>Empty setup</dt><dd id="setupTime">—</dd>
+        <dt id="occupiedLabel">Occupied scan</dt><dd id="occupied">—</dd>
+        <dt id="roverTimeLabel" hidden>Rover tasks outside scans</dt><dd id="roverTime" hidden>—</dd>
+        <dt id="transferLabel">Transfer estimate</dt><dd id="transfer">—</dd>
+        <dt>Browser elapsed</dt><dd id="compute">—</dd>
+        <dt>Worker incl. verification</dt><dd id="workerTime">—</dd>
+        <dt>Completed sweeps</dt><dd id="captures">—</dd>
+        <dt>Points in PLY</dt><dd id="points">—</dd>
+      </dl>
+      <div class="line"><button id="log" aria-haspopup="dialog" disabled>Run log</button><button id="replaySurvey" hidden>Replay TS60</button><span id="contacts">Collisions —</span></div>
+      <details id="details">
+        <summary>Survey and acquisition details</summary>
+        <small id="timeNote">Simulated serial operation with warm heads. Setup and scan include positioning and exposure. Full files transfer at an estimated 100 Mbit/s. Browser elapsed runs from file read to verified result and includes worker time.</small>
+        <small>TS60 replay uses recorded site intervals and both face readings. The order within each face and joint motion are inferred. The 4 s combined shot is optimistic. Replay allows 1.6 s to point and 2.4 s to measure, with a 180°/s drive limit and a 2.9 s face change. Tripod spread and secondary features are estimates.</small>
+        <small>Temporary GPH1P floor references use simulated optical centres. The standard 196 mm carrier is too high. Physical support, accuracy and cost remain unresolved.</small>
+        <p id="overlapDetails" hidden></p>
+        <small id="reproduce" style="overflow-wrap:anywhere" hidden></small>
+        <p id="observed"></p>
+        <p id="totals"></p>
+        <p id="roverEnergy"></p>
+        <div id="targetList"><label>Inspect target<select id="target"></select></label><button id="locate">Locate</button></div>
+        <small id="targetInfo"></small>
+        <small>Setup shows nominal TS60 seats and any docked rovers before motion records begin. Target markers remain visible through obstructions. Only measured returns count as observations.</small>
+        <small>Changing the timing or seed applies to the next run.</small>
+        <div id="nextSetup"></div>
+      </details>
+    </section>
+    <section id="surveyPanel" aria-label="Temporary survey equipment" hidden>
+      <div class="line"><h2>Leica Nova TS60 I</h2><select id="surveySite" aria-label="Inspect survey site"></select></div>
+      <p id="siteInfo"></p>
+      <div class="line"><button id="faceI">Face I</button><button id="floorTie">Floor tie</button><button id="faceII">Face II</button></div>
+      <div class="line"><button id="surveyHead">Head</button><button id="surveyTripod">GST120-9 tripod</button><button id="toScans">To S70</button></div>
+      <p id="surveyReading"></p>
+      <p>Order and motion inferred from readings. Dashed plan, mint aim. Blue shows the full 1.5° telescope camera field. It produces no points.</p>
+      <p id="floorWarning">GPH1P floor support unresolved. Centre 86.603 mm above slab, 35.264° up to TS60. A 196 mm carrier is too high.</p>
+    </section>
+    <section id="rig" class="rig">
+      <div class="line"><h2>Stations</h2><span id="product">FARO Focus S70</span></div>
+      <div id="returnTools" hidden>
+        <select id="returnCapture" aria-label="S70 capture to inspect"></select>
+        <button type="button" id="freezeReturn">Inspect return</button>
+      </div>
+      <div id="stations"></div>
+      <p id="roverResults" hidden></p>
+      <p id="stationHint">Select a station to inspect its mount.</p>
+    </section>
+    <section class="exports" aria-label="Downloads">
+      <button id="ply" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span id="plyLabel">Download PLY</span></button>
+      <div id="proof"><button id="json" disabled>Log JSON</button><button id="hsc" disabled>Evidence HSC</button><button id="receipt" disabled>Receipt</button></div>
+      <small id="saveHint">Files unlock after verification.</small>
+    </section>
+  </aside>
+</main>
+<dialog id="history" aria-labelledby="logTitle">
+  <form method="dialog" class="line"><h2 id="logTitle">Run log</h2><button>Close</button></form>
+  <p>Select a site, sweep or contact to inspect it in 3D. TS60 site intervals are recorded. Each site opens on an inferred first reading.</p>
+  <p id="logInfo"></p>
+  <div id="events"></div>
+</dialog>
+<script type="module" src="/src/ui/route.ts"></script>
+</body>
+</html>

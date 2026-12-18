@@ -1,0 +1,11 @@
+# RIEGL VZ-600i viewer asset
+
+`vz600i.ts` creates an original, product-specific visual model in Three.js. It uses no external textures, proprietary drawings, vendor mesh, exported CAD or copied ROS geometry. It is a visual equivalent for the simulation. It carries no claim of manufacturer approval, manufacturing tolerances or a license to redistribute vendor artwork. RIEGL and VZ-600i identify the commercial product.
+
+Reference the [RIEGL data sheet](https://www.riegl.com/fileadmin/media/Products/01_Terrestrial_Scanning/RIEGL_VZ-600i/RIEGL_VZ-600i_Datasheet_2026-11-03.pdf) on pages 1 and 6 for component placement and page 8 for dimensions. The recessed beam window, three front camera windows, silver quick mount, wraparound side housings with carry openings and cooling slots, rear portrait display, control button and grille layout distinguish this model. Display graphics are illustrative. The mount and rotating body are separate links. The beam/raster visualization represents the internal mirror scan. The instrument has no external pitch joint.
+
+- `createVZ600i()` returns the scanner in metres. The head rotates by `getObjectByName('head').rotation.z` in radians. Base and mount are stationary. The neutral envelope is 184 mm in X, 173 mm in Y and 305 mm in Z, matching the published depth, width and height.
+- `createWallMount()` returns the separate braced shelf at the same origin and orientation. Wall at X = −1 m, scanner seating plane Z = −0.215 m. The shelf overhang, stays, plate, anchors and attachment are installation estimates. See [budget](../../docs/hardware/bom.md).
+- The optical offset of 215 mm above the seating plane, local profiles, details, markings and accessory clearances are visual estimates inferred from component views. A factory drawing or independent survey must establish real offsets. The body sweeps within a 130 mm radius for collision testing.
+
+Both functions accept no object data and require no network access. Three.js and its geometry helpers come from the repository dependency. The official [RIEGL ROS driver](https://github.com/riegllms/ros-riegl-vz/tree/5292e1f2321646c69165084569b1a39d9af3bec2) supports the acquisition concept. That revision has no URDF or compatible body mesh. This repository does not distribute its driver, dependencies or binaries.
